@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Rental in Thrissur, Chalakudy, Koratty | Niram Camera & Lens Rentals</title>
+  <meta name="description" content="Affordable camera rental in Thrissur, Chalakudy, Koratty and all across Kerala. Rent DSLR, mirrorless cameras, lenses, lighting & accessories at the best price. 500+ happy clients. Call now!" />
+  <meta name="keywords" content="camera rental thrissur, camera rental chalakudy, camera rental koratty, affordable camera rental kerala, lens rental thrissur, DSLR rental thrissur, mirrorless camera rental kerala, camera accessories rental thrissur, wedding camera rental thrissur, studio lighting rental kerala, camera hire chalakudy, photography equipment rental kerala, niram camera rentals, cheap camera rental thrissur" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://niramcamerarental.shop/" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Camera Rental in Thrissur, Chalakudy, Koratty | Niram Camera Rentals" />
+  <meta property="og:description" content="Affordable DSLR, mirrorless, lens & accessories rental in Thrissur, Chalakudy, Koratty, Kerala. 500+ clients. 24/7 support. 24/7 service available." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://niramcamerarental.shop/" />
+  <!-- Geo -->
+  <meta name="geo.region" content="IN-KL" />
+  <meta name="geo.placename" content="Thrissur, Kerala, India" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold:    #d4a843;
+      --gold2:   #f5c842;
+      --dark:    #080808;
+      --dark2:   #111111;
+      --dark3:   #1a1a1a;
+      --text:    #f0ede8;
+      --muted:   #888680;
+      --radius:  12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── Custom Cursor ─── */
+    .cursor {
+      position: fixed; width: 12px; height: 12px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+    }
+    .cursor-ring {
+      position: fixed; width: 40px; height: 40px;
+      border: 1.5px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.6;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.2rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s, border-bottom 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--gold); letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--text); font-weight: 400; font-size: 1rem; display: block; letter-spacing: 0.3em; font-family: 'Inter', sans-serif; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text); text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      position: relative; opacity: 0.8; transition: opacity 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--gold); color: var(--dark) !important;
+      padding: 0.5rem 1.2rem; border-radius: 4px;
+      opacity: 1 !important; font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold2) !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); transition: 0.3s; }
+
+    /* ─── Hero ─── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(212,168,67,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(212,168,67,0.05) 0%, transparent 50%),
+                  var(--dark);
+    }
+    /* Bokeh circles */
+    .bokeh-canvas { position: absolute; inset: 0; overflow: hidden; }
+    .bokeh {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.25) 0%, transparent 70%);
+      animation: float-bokeh linear infinite;
+    }
+    @keyframes float-bokeh {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+    /* Grid lines */
+    .grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,168,67,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,168,67,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    /* Shutter ring */
+    .shutter-ring {
+      position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+      width: min(500px, 50vw); height: min(500px, 50vw);
+      opacity: 0.12;
+    }
+    .shutter-ring circle { fill: none; stroke: var(--gold); }
+    .shutter-ring .r1 { animation: spin 40s linear infinite; transform-origin: center; transform-box: fill-box; }
+    .shutter-ring .r2 { animation: spin 25s linear infinite reverse; transform-origin: center; transform-box: fill-box; }
+    .shutter-ring .r3 { animation: spin 60s linear infinite; transform-origin: center; transform-box: fill-box; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-content {
+      position: relative; z-index: 2; text-align: left;
+      max-width: 750px; padding: 0 5%;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0; animation: fade-up 0.8s 0.3s forwards;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900; line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .line { overflow: hidden; display: block; }
+    .hero-title .word {
+      display: inline-block;
+      opacity: 0; transform: translateY(100%);
+      animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-desc {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.8;
+      max-width: 500px; margin-bottom: 2.5rem;
+      opacity: 0; animation: fade-up 0.8s 1s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fade-up 0.8s 1.2s forwards;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      padding: 0.9rem 2rem; border-radius: 4px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.05em; transition: background 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(212,168,67,0.5); color: var(--gold);
+      padding: 0.9rem 2rem; border-radius: 4px;
+      text-decoration: none; font-weight: 500; font-size: 0.9rem;
+      letter-spacing: 0.05em; transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(212,168,67,0.08); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fade-up 0.8s 1.5s forwards;
+    }
+    .hero-scroll span { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+    .scroll-line {
+      width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* ─── Stats Bar ─── */
+    #stats {
+      background: var(--dark3);
+      border-top: 1px solid rgba(212,168,67,0.1);
+      border-bottom: 1px solid rgba(212,168,67,0.1);
+      padding: 3rem 5%;
+    }
+    .stats-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-item { padding: 1rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 900;
+      color: var(--gold); line-height: 1;
+      display: flex; align-items: baseline; justify-content: center; gap: 0.2rem;
+    }
+    .stat-num .plus { font-size: 0.6em; }
+    .stat-label { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; }
+
+    /* ─── Section Layout ─── */
+    section { padding: 6rem 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-title .gold { color: var(--gold); }
+    .section-sub { color: var(--muted); line-height: 1.8; max-width: 560px; font-size: 0.95rem; }
+
+    /* ─── Reveal animation ─── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ─── About ─── */
+    #about { background: var(--dark2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3rem;
+    }
+    .about-visual {
+      position: relative; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .aperture {
+      width: 80%; aspect-ratio: 1; position: relative;
+    }
+    .aperture svg { width: 100%; height: 100%; }
+    .aperture-blade {
+      transform-origin: center;
+      animation: blade-spin 20s linear infinite;
+    }
+    @keyframes blade-spin { to { transform: rotate(360deg); } }
+    .aperture-inner {
+      position: absolute; inset: 25%;
+      background: var(--dark); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+    }
+    .aperture-inner .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .aperture-inner .small { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .about-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .feature-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem; border-radius: var(--radius);
+      border: 1px solid rgba(212,168,67,0.08);
+      background: rgba(212,168,67,0.02);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .feature-row:hover { border-color: rgba(212,168,67,0.25); background: rgba(212,168,67,0.05); }
+    .feature-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: rgba(212,168,67,0.12); display: grid; place-items: center;
+      flex-shrink: 0; color: var(--gold); font-size: 1.1rem;
+    }
+    .feature-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── Services ─── */
+    #services { background: var(--dark); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--dark3); border-radius: var(--radius);
+      border: 1px solid rgba(212,168,67,0.08);
+      padding: 2rem; position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(212,168,67,0.08) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(212,168,67,0.3); }
+    .service-card:hover::before { opacity: 1; }
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900;
+      color: rgba(212,168,67,0.08); line-height: 1;
+      position: absolute; top: 1rem; right: 1.5rem;
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 10px;
+      background: rgba(212,168,67,0.1); display: grid; place-items: center;
+      margin-bottom: 1.5rem; color: var(--gold); font-size: 1.4rem;
+    }
+    .service-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.7rem; }
+    .service-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .service-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 20px;
+      border: 1px solid rgba(212,168,67,0.2); color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Equipment ─── */
+    #equipment { background: var(--dark2); }
+    .equip-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3rem; gap: 2rem;
+    }
+    .equip-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    .equip-card {
+      background: var(--dark3); border-radius: var(--radius);
+      border: 1px solid rgba(212,168,67,0.08);
+      padding: 1.5rem; text-align: center;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .equip-card:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(212,168,67,0.3); background: rgba(212,168,67,0.03); }
+    .equip-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+    .equip-brand { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .equip-name { font-weight: 600; font-size: 0.88rem; line-height: 1.4; }
+    .equip-type { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ─── Packages ─── */
+    #packages { background: var(--dark); }
+    .packages-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .pkg-card {
+      background: var(--dark3); border-radius: var(--radius);
+      border: 1px solid rgba(212,168,67,0.1);
+      padding: 2.5rem 2rem; position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .pkg-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(212,168,67,0.06) 0%, var(--dark3) 60%);
+    }
+    .pkg-card:hover { transform: translateY(-5px); }
+    .pkg-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--gold); color: var(--dark);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 20px;
+    }
+    .pkg-name { font-weight: 700; font-size: 1rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .pkg-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 1.5rem; }
+    .pkg-price { margin-bottom: 2rem; }
+    .pkg-price .from { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .pkg-price .amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); }
+    .pkg-price .period { font-size: 0.8rem; color: var(--muted); }
+    .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+    .pkg-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+    .pkg-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .pkg-cta {
+      display: block; text-align: center;
+      padding: 0.85rem; border-radius: 6px; text-decoration: none;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em;
+      transition: 0.2s;
+    }
+    .pkg-card.featured .pkg-cta { background: var(--gold); color: var(--dark); }
+    .pkg-card.featured .pkg-cta:hover { background: var(--gold2); }
+    .pkg-card:not(.featured) .pkg-cta { border: 1px solid rgba(212,168,67,0.3); color: var(--gold); }
+    .pkg-card:not(.featured) .pkg-cta:hover { background: rgba(212,168,67,0.08); border-color: var(--gold); }
+
+    /* ─── Why Us ─── */
+    #why { background: var(--dark2); }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3rem;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 2rem; }
+    .why-item { display: flex; gap: 1.5rem; }
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: rgba(212,168,67,0.3);
+      line-height: 1; min-width: 40px;
+    }
+    .why-text h3 { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+    .why-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .why-visual {
+      background: var(--dark3); border-radius: 16px;
+      border: 1px solid rgba(212,168,67,0.1);
+      padding: 3rem; display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .lens-graphic {
+      width: 100%; aspect-ratio: 1; max-width: 220px; margin: 0 auto;
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .lens-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(212,168,67,0.2);
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    .lens-ring:nth-child(1) { inset: 0; animation-delay: 0s; }
+    .lens-ring:nth-child(2) { inset: 12%; animation-delay: 0.4s; }
+    .lens-ring:nth-child(3) { inset: 24%; animation-delay: 0.8s; }
+    .lens-ring:nth-child(4) { inset: 36%; animation-delay: 1.2s; background: rgba(212,168,67,0.05); }
+    .lens-ring:nth-child(5) { inset: 48%; animation-delay: 1.6s; background: rgba(212,168,67,0.1); }
+    .lens-center { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--gold); text-align: center; }
+    @keyframes pulse-ring { 0%,100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
+    .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .why-stat {
+      background: rgba(212,168,67,0.04); border-radius: 10px;
+      border: 1px solid rgba(212,168,67,0.1);
+      padding: 1rem; text-align: center;
+    }
+    .why-stat .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .why-stat .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ─── Brands ─── */
+    #brands { background: var(--dark); padding: 3rem 5%; }
+    .brands-inner { max-width: 1100px; margin: 0 auto; }
+    .brands-label { text-align: center; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .brands-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 4rem; flex-wrap: wrap;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      font-weight: 900; color: rgba(240,237,232,0.15);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.3s; cursor: default;
+    }
+    .brand-name:hover { color: rgba(212,168,67,0.6); }
+
+    /* ─── Contact ─── */
+    #contact { background: var(--dark2); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; margin-top: 3rem; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-card {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.5rem; border-radius: var(--radius);
+      background: var(--dark3); border: 1px solid rgba(212,168,67,0.08);
+      transition: border-color 0.3s; text-decoration: none; color: var(--text);
+    }
+    .contact-card:hover { border-color: rgba(212,168,67,0.3); }
+    .contact-card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(212,168,67,0.1); display: grid; place-items: center;
+      flex-shrink: 0; color: var(--gold); font-size: 1.2rem;
+    }
+    .contact-card-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .contact-card-value { font-weight: 600; font-size: 0.95rem; }
+    .contact-card-value small { display: block; font-weight: 400; color: var(--muted); font-size: 0.78rem; margin-top: 0.1rem; }
+
+    .contact-form-wrap {
+      background: var(--dark3); border-radius: 16px;
+      border: 1px solid rgba(212,168,67,0.1);
+      padding: 2.5rem;
+    }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,168,67,0.15); border-radius: 8px;
+      padding: 0.8rem 1rem; color: var(--text);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold); background: rgba(212,168,67,0.04);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--dark2); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%; background: var(--gold); color: var(--dark);
+      border: none; padding: 0.95rem; border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background: var(--gold2); transform: translateY(-1px); }
+    .hours-note {
+      font-size: 0.78rem; color: var(--muted); text-align: center;
+      margin-top: 1rem; line-height: 1.6;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(212,168,67,0.1);
+      padding: 4rem 5% 2rem;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand .logo { font-size: 1.3rem; display: block; margin-bottom: 0.3rem; text-decoration: none; }
+    .footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+    .footer-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      border: 1px solid rgba(212,168,67,0.2); display: grid; place-items: center;
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,168,67,0.08); }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ─── Marquee strip ─── */
+    .marquee-wrap {
+      background: var(--gold); padding: 0.6rem 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track span {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--dark);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-track span::after { content: '✦'; opacity: 0.4; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── WhatsApp Float ─── */
+    .wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
+    }
+    .wa-bubble {
+      background: #fff; color: #111; font-size: 0.8rem;
+      padding: 0.6rem 1rem; border-radius: 20px 20px 4px 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      white-space: nowrap; font-weight: 500;
+      animation: wa-pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+      transform-origin: bottom right;
+    }
+    .wa-btn {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366; display: grid; place-items: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.45);
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      animation: wa-pop 0.5s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+      transform-origin: bottom right;
+    }
+    .wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.6); }
+    .wa-btn svg { width: 30px; height: 30px; fill: #fff; }
+    @keyframes wa-pop { from { opacity:0; transform:scale(0.4); } to { opacity:1; transform:scale(1); } }
+
+    /* ─── Keyframes ─── */
+    @keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes slide-up { from { opacity:0; transform:translateY(100%); } to { opacity:1; transform:translateY(0); } }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .equip-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--dark2); align-items: center; justify-content: center;
+        gap: 2rem; z-index: 999;
+      }
+      .nav-links.open a { font-size: 1.2rem; }
+      .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .equip-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .shutter-ring { display: none; }
+      .brands-row { gap: 2rem; }
+      .equip-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .equip-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ─── Navigation ─── -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    NIRAM
+    <span>Camera & Lens Rentals</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── Hero ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="bokeh-canvas" id="bokeh-canvas"></div>
+
+  <!-- Shutter ring decoration -->
+  <svg class="shutter-ring" viewBox="0 0 400 400">
+    <circle class="r1" cx="200" cy="200" r="195" stroke-width="0.5" stroke-dasharray="8 4"/>
+    <circle class="r2" cx="200" cy="200" r="160" stroke-width="0.8" stroke-dasharray="4 8"/>
+    <circle cx="200" cy="200" r="120" stroke-width="1"/>
+    <circle class="r3" cx="200" cy="200" r="80" stroke-width="0.6" stroke-dasharray="12 4"/>
+    <circle cx="200" cy="200" r="40" stroke-width="1.5"/>
+    <!-- Aperture blades -->
+    <g class="aperture-blade" stroke-width="0.4" stroke="rgba(212,168,67,0.6)">
+      <line x1="200" y1="5"   x2="200" y2="395"/>
+      <line x1="5"   y1="200" x2="395" y2="200"/>
+      <line x1="70"  y1="70"  x2="330" y2="330"/>
+      <line x1="330" y1="70"  x2="70"  y2="330"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Thrissur · Chalakudy · Koratty · Kerala</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="word" style="animation-delay:0.4s">Capture</span>&nbsp;<span class="word gold" style="animation-delay:0.5s">Every</span></span>
+      <span class="line"><span class="word" style="animation-delay:0.6s">Moment</span>&nbsp;<span class="word" style="animation-delay:0.7s">with</span></span>
+      <span class="line"><span class="word gold" style="animation-delay:0.8s">Premium</span>&nbsp;<span class="word" style="animation-delay:0.9s">Gear</span></span>
+    </h1>
+    <p class="hero-desc">Affordable camera &amp; lens rentals in <strong style="color:var(--gold);font-weight:600">Thrissur, Chalakudy &amp; Koratty</strong>. DSLR, mirrorless, lenses, lighting &amp; accessories — meticulously maintained, delivered to your door across Kerala.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Book Equipment
+      </a>
+      <a href="tel:+919995742737" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.0 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── Marquee ─── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee-track">
+    <span>Camera Rental Thrissur</span>
+    <span>Lens Rental Chalakudy</span>
+    <span>Studio Lighting Rental</span>
+    <span>Wedding Packages Koratty</span>
+    <span>24/7 Emergency Support</span>
+    <span>24/7 Service Kerala</span>
+    <span>Affordable Camera Accessories</span>
+    <span>Canon · Nikon · Sony</span>
+    <span>Camera Rental Thrissur</span>
+    <span>Lens Rental Chalakudy</span>
+    <span>Studio Lighting Rental</span>
+    <span>Wedding Packages Koratty</span>
+    <span>24/7 Emergency Support</span>
+    <span>24/7 Service Kerala</span>
+    <span>Affordable Camera Accessories</span>
+    <span>Canon · Nikon · Sony</span>
+  </div>
+</div>
+
+<!-- ─── Stats ─── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num"><span class="count" data-target="500">0</span><span class="plus">+</span></div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num"><span class="count" data-target="1000">0</span><span class="plus">+</span></div>
+      <div class="stat-label">Events Covered</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num"><span class="count" data-target="50">0</span><span class="plus">+</span></div>
+      <div class="stat-label">Rental Items</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num"><span class="count" data-target="24">0</span><span class="plus">/7</span></div>
+      <div class="stat-label">Emergency Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── About ─── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="aperture">
+          <svg viewBox="0 0 300 300">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d4a843" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#d4a843" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="150" cy="150" r="148" fill="none" stroke="rgba(212,168,67,0.1)" stroke-width="1"/>
+            <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(212,168,67,0.15)" stroke-width="1"/>
+            <circle cx="150" cy="150" r="90"  fill="none" stroke="rgba(212,168,67,0.2)"  stroke-width="1"/>
+            <circle cx="150" cy="150" r="60"  fill="none" stroke="rgba(212,168,67,0.3)"  stroke-width="1.5"/>
+            <circle cx="150" cy="150" r="148" fill="url(#g1)"/>
+            <!-- Aperture blades visual -->
+            <g class="aperture-blade" stroke="rgba(212,168,67,0.25)" stroke-width="0.8" fill="none">
+              <path d="M150 2 A148 148 0 0 1 290 100 L150 150 Z"/>
+              <path d="M290 100 A148 148 0 0 1 280 250 L150 150 Z"/>
+              <path d="M280 250 A148 148 0 0 1 150 298 L150 150 Z"/>
+              <path d="M150 298 A148 148 0 0 1 20 250 L150 150 Z"/>
+              <path d="M20 250 A148 148 0 0 1 10 100 L150 150 Z"/>
+              <path d="M10 100 A148 148 0 0 1 150 2 L150 150 Z"/>
+            </g>
+          </svg>
+          <div class="aperture-inner">
+            <div class="big">f/1.4</div>
+            <div class="small">Niram Quality</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-tag reveal">Who We Are</p>
+        <h2 class="section-title reveal reveal-delay-1">Kerala's Trusted <span class="gold">Camera Rental</span> Partner</h2>
+        <p class="section-sub reveal reveal-delay-2">Based in Kerala, Niram Camera and Lens Rentals offers meticulously maintained professional photography equipment. Whether you're shooting a wedding, commercial project, or personal shoot — we have the gear you need.</p>
+
+        <div class="about-features">
+          <div class="feature-row reveal reveal-delay-3">
+            <div class="feature-icon">📦</div>
+            <div>
+              <div class="feature-title">Rapid Delivery & Pickup</div>
+              <div class="feature-desc">Equipment delivered to your location across Kerala. Fast, reliable, always on time.</div>
+            </div>
+          </div>
+          <div class="feature-row reveal reveal-delay-4">
+            <div class="feature-icon">🔧</div>
+            <div>
+              <div class="feature-title">Meticulously Maintained</div>
+              <div class="feature-desc">Every piece of gear is professionally cleaned, tested, and calibrated before each rental.</div>
+            </div>
+          </div>
+          <div class="feature-row reveal reveal-delay-5">
+            <div class="feature-icon">🕐</div>
+            <div>
+              <div class="feature-title">Flexible Rental Periods</div>
+              <div class="feature-desc">Daily, weekly, or event-based rentals. We adapt to your shooting schedule.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Services ─── -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-tag reveal">What We Offer</p>
+    <h2 class="section-title reveal reveal-delay-1">Professional <span class="gold">Equipment</span> for Every Shot</h2>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">01</div>
+        <div class="service-icon">📷</div>
+        <h3 class="service-name">Camera Bodies</h3>
+        <p class="service-desc">Top-of-the-line DSLR and mirrorless camera bodies from the world's leading manufacturers.</p>
+        <div class="service-items">
+          <span class="tag">DSLR</span>
+          <span class="tag">Mirrorless</span>
+          <span class="tag">Full Frame</span>
+          <span class="tag">APS-C</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <div class="service-icon">🔭</div>
+        <h3 class="service-name">Premium Lenses</h3>
+        <p class="service-desc">Wide-angle to telephoto — a comprehensive selection of prime and zoom lenses for any creative vision.</p>
+        <div class="service-items">
+          <span class="tag">16-35mm</span>
+          <span class="tag">24-70mm</span>
+          <span class="tag">70-200mm</span>
+          <span class="tag">85mm Portrait</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">03</div>
+        <div class="service-icon">💡</div>
+        <h3 class="service-name">Studio Lighting</h3>
+        <p class="service-desc">Professional LED panels, strobes, and continuous lighting systems for flawless studio setups.</p>
+        <div class="service-items">
+          <span class="tag">LED Panels</span>
+          <span class="tag">Strobes</span>
+          <span class="tag">Modifiers</span>
+          <span class="tag">Reflectors</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-num">04</div>
+        <div class="service-icon">🎬</div>
+        <h3 class="service-name">Stabilisation</h3>
+        <p class="service-desc">Carbon fiber tripods, fluid heads, gimbals and other stabilisation tools for rock-solid footage.</p>
+        <div class="service-items">
+          <span class="tag">Tripods</span>
+          <span class="tag">Fluid Heads</span>
+          <span class="tag">Gimbals</span>
+          <span class="tag">Sliders</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-5">
+        <div class="service-num">05</div>
+        <div class="service-icon">💍</div>
+        <h3 class="service-name">Wedding Packages</h3>
+        <p class="service-desc">Curated, all-inclusive gear packages tailored for wedding photographers and cinematographers.</p>
+        <div class="service-items">
+          <span class="tag">Full Kit</span>
+          <span class="tag">Dual Camera</span>
+          <span class="tag">Lighting</span>
+          <span class="tag">Accessories</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-6">
+        <div class="service-num">06</div>
+        <div class="service-icon">🎒</div>
+        <h3 class="service-name">Accessories</h3>
+        <p class="service-desc">Camera bags, memory cards, filters, batteries, drones and essential accessories to complete your kit.</p>
+        <div class="service-items">
+          <span class="tag">Filters</span>
+          <span class="tag">Batteries</span>
+          <span class="tag">Memory Cards</span>
+          <span class="tag">Bags</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Equipment ─── -->
+<section id="equipment">
+  <div class="section-inner">
+    <div class="equip-header">
+      <div>
+        <p class="section-tag reveal">Our Fleet</p>
+        <h2 class="section-title reveal reveal-delay-1">Featured <span class="gold">Gear</span></h2>
+      </div>
+      <p class="section-sub reveal reveal-delay-2">50+ rental items — all professionally maintained and ready for your next project.</p>
+    </div>
+
+    <div class="equip-grid">
+      <div class="equip-card reveal reveal-delay-1">
+        <span class="equip-icon">📷</span>
+        <div class="equip-brand">Canon</div>
+        <div class="equip-name">EOS R5 / 5D Mark IV</div>
+        <div class="equip-type">Mirrorless · Full Frame</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-2">
+        <span class="equip-icon">📸</span>
+        <div class="equip-brand">Sony</div>
+        <div class="equip-name">A7 III / A7R IV</div>
+        <div class="equip-type">Mirrorless · Full Frame</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-3">
+        <span class="equip-icon">🎥</span>
+        <div class="equip-brand">Nikon</div>
+        <div class="equip-name">D850 / Z6 II</div>
+        <div class="equip-type">DSLR · Full Frame</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-4">
+        <span class="equip-icon">🔭</span>
+        <div class="equip-brand">Canon</div>
+        <div class="equip-name">24-70mm f/2.8L II</div>
+        <div class="equip-type">Zoom Lens · L-Series</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-1">
+        <span class="equip-icon">🌅</span>
+        <div class="equip-brand">Canon</div>
+        <div class="equip-name">70-200mm f/2.8L IS</div>
+        <div class="equip-type">Telephoto · IS III</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-2">
+        <span class="equip-icon">👁️</span>
+        <div class="equip-brand">Sony</div>
+        <div class="equip-name">85mm f/1.4 GM</div>
+        <div class="equip-type">Portrait Prime</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-3">
+        <span class="equip-icon">💡</span>
+        <div class="equip-brand">Godox</div>
+        <div class="equip-name">AD600 Pro Strobe</div>
+        <div class="equip-type">Studio Flash · HSS</div>
+      </div>
+      <div class="equip-card reveal reveal-delay-4">
+        <span class="equip-icon">🎯</span>
+        <div class="equip-brand">Manfrotto</div>
+        <div class="equip-name">Carbon Fiber Tripod</div>
+        <div class="equip-type">Stabilisation · Pro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Brands ─── -->
+<div id="brands">
+  <div class="brands-inner">
+    <p class="brands-label reveal">Brands we carry</p>
+    <div class="brands-row reveal reveal-delay-1">
+      <span class="brand-name">Canon</span>
+      <span class="brand-name">Nikon</span>
+      <span class="brand-name">Sony</span>
+      <span class="brand-name">Godox</span>
+      <span class="brand-name">Manfrotto</span>
+      <span class="brand-name">Sigma</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Packages ─── -->
+<section id="packages">
+  <div class="section-inner">
+    <p class="section-tag reveal">Pricing</p>
+    <h2 class="section-title reveal reveal-delay-1">Rental <span class="gold">Packages</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Flexible rental options for every budget and project. Contact us for a custom quote.</p>
+
+    <div class="packages-grid">
+      <div class="pkg-card reveal reveal-delay-1">
+        <div class="pkg-name">Starter</div>
+        <div class="pkg-title">Day Rental</div>
+        <div class="pkg-price">
+          <div class="from">Starting from</div>
+          <span class="amount">₹500</span>
+          <span class="period"> / day</span>
+        </div>
+        <ul class="pkg-features">
+          <li>Single camera body</li>
+          <li>One lens of choice</li>
+          <li>Basic accessories included</li>
+          <li>Same-day pickup available</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Get Started</a>
+      </div>
+
+      <div class="pkg-card featured reveal reveal-delay-2">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-name">Professional</div>
+        <div class="pkg-title">Wedding Package</div>
+        <div class="pkg-price">
+          <div class="from">Starting from</div>
+          <span class="amount">₹2,500</span>
+          <span class="period"> / event</span>
+        </div>
+        <ul class="pkg-features">
+          <li>Dual camera bodies</li>
+          <li>2–3 premium lenses</li>
+          <li>Studio lighting kit</li>
+          <li>Tripod + accessories</li>
+          <li>24/7 service & support</li>
+          <li>24/7 emergency support</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Book Now</a>
+      </div>
+
+      <div class="pkg-card reveal reveal-delay-3">
+        <div class="pkg-name">Custom</div>
+        <div class="pkg-title">Weekly Rental</div>
+        <div class="pkg-price">
+          <div class="from">Starting from</div>
+          <span class="amount">₹2,000</span>
+          <span class="period"> / week</span>
+        </div>
+        <ul class="pkg-features">
+          <li>Extended rental period</li>
+          <li>Equipment of your choice</li>
+          <li>Significant savings vs. daily</li>
+          <li>Free equipment swap</li>
+          <li>Priority customer support</li>
+        </ul>
+        <a href="#contact" class="pkg-cta">Enquire Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Why Us ─── -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <p class="section-tag reveal">Why Choose Us</p>
+        <h2 class="section-title reveal reveal-delay-1">The Niram <span class="gold">Difference</span></h2>
+        <div class="why-list">
+          <div class="why-item reveal reveal-delay-2">
+            <div class="why-num">01</div>
+            <div class="why-text">
+              <h3>Immaculate Equipment</h3>
+              <p>Every camera and lens is cleaned, sensor-dusted, calibrated, and tested before each rental. What arrives at your door is shoot-ready.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-3">
+            <div class="why-num">02</div>
+            <div class="why-text">
+              <h3>Kerala-wide Delivery</h3>
+              <p>We deliver and collect across Kerala. No more driving to pick up gear — focus on your art while we handle the logistics.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-4">
+            <div class="why-num">03</div>
+            <div class="why-text">
+              <h3>Emergency Support 24/7</h3>
+              <p>Shooting a wedding and your gear fails? We're available around the clock with emergency assistance and rapid replacement.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-5">
+            <div class="why-num">04</div>
+            <div class="why-text">
+              <h3>Trusted by 500+ Photographers</h3>
+              <p>From freelancers to production houses — over 500 clients trust Niram for their most important shoots across Kerala.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal reveal-delay-2">
+        <div class="lens-graphic">
+          <div class="lens-ring"></div>
+          <div class="lens-ring"></div>
+          <div class="lens-ring"></div>
+          <div class="lens-ring"></div>
+          <div class="lens-ring"></div>
+          <div class="lens-center">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold)">f/1.4</div>
+            <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">Precision Glass</div>
+          </div>
+        </div>
+        <div class="why-stats">
+          <div class="why-stat">
+            <div class="num">500+</div>
+            <div class="lbl">Clients</div>
+          </div>
+          <div class="why-stat">
+            <div class="num">1000+</div>
+            <div class="lbl">Events</div>
+          </div>
+          <div class="why-stat">
+            <div class="num">50+</div>
+            <div class="lbl">Equipment</div>
+          </div>
+          <div class="why-stat">
+            <div class="num">24/7</div>
+            <div class="lbl">Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Contact ─── -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-tag reveal">Get In Touch</p>
+    <h2 class="section-title reveal reveal-delay-1">Book Your <span class="gold">Equipment</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Ready to rent? Fill the form or reach out directly — we'll get back to you within hours.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="tel:+919995742737" class="contact-card reveal reveal-delay-1">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Primary Phone</div>
+            <div class="contact-card-value">+91 99957 42737<small>Available Mon–Fri 9AM–6PM</small></div>
+          </div>
+        </a>
+        <a href="tel:+919846565037" class="contact-card reveal reveal-delay-2">
+          <div class="contact-card-icon">📱</div>
+          <div>
+            <div class="contact-card-label">Secondary Phone</div>
+            <div class="contact-card-value">+91 98465 65037<small>Sat–Sun 10AM–4PM</small></div>
+          </div>
+        </a>
+        <a href="mailto:niramcamera@gmail.com" class="contact-card reveal reveal-delay-3">
+          <div class="contact-card-icon">✉️</div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value">niramcamera@gmail.com<small>We respond within a few hours</small></div>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/niram_creative_media/" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-4">
+          <div class="contact-card-icon">📸</div>
+          <div>
+            <div class="contact-card-label">Instagram</div>
+            <div class="contact-card-value">@niram_creative_media<small>Follow us for gear &amp; inspiration</small></div>
+          </div>
+        </a>
+        <div class="contact-card reveal reveal-delay-5" style="cursor:default">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Location</div>
+            <div class="contact-card-value">Thrissur, Chalakudy, Koratty<small>Serving all across Kerala — 24/7 service available</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <h3 class="form-title">Send an Enquiry</h3>
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Equipment Needed</label>
+            <select>
+              <option value="">Select a category...</option>
+              <option>Camera Body (DSLR / Mirrorless)</option>
+              <option>Lenses</option>
+              <option>Studio Lighting</option>
+              <option>Stabilisation Equipment</option>
+              <option>Wedding Package</option>
+              <option>Custom / Multiple Items</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Rental Start Date</label>
+              <input type="date" />
+            </div>
+            <div class="form-group">
+              <label>Rental End Date</label>
+              <input type="date" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Additional Details</label>
+            <textarea placeholder="Tell us about your project, specific equipment needed, location, etc."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Enquiry →</button>
+        </form>
+        <p class="hours-note">Mon–Fri 9AM–6PM · Sat–Sun 10AM–4PM<br/>24-hour emergency support available for active rentals</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">NIRAM</a>
+        <span style="font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted)">Camera & Lens Rentals</span>
+        <p>Affordable camera &amp; lens rentals in Thrissur, Chalakudy, Koratty and across Kerala. Trusted by 500+ photographers &amp; filmmakers for DSLR, mirrorless, lenses, lighting &amp; accessories.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/niram_creative_media/" target="_blank" rel="noopener" class="social-link" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://wa.me/919995742737" target="_blank" rel="noopener" class="social-link" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10c0 5 6.5 6 7.5 1"/></svg>
+          </a>
+          <a href="mailto:niramcamera@gmail.com" class="social-link" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#equipment">Equipment</a></li>
+          <li><a href="#packages">Packages & Pricing</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Equipment</h4>
+        <ul>
+          <li><a href="#services">Camera Bodies</a></li>
+          <li><a href="#services">Lenses</a></li>
+          <li><a href="#services">Studio Lighting</a></li>
+          <li><a href="#services">Stabilisation</a></li>
+          <li><a href="#services">Wedding Kits</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SEO locations -->
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;margin-bottom:1.5rem;">
+      <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Areas We Serve</p>
+      <p style="font-size:0.78rem;color:var(--muted);line-height:1.9;max-width:900px;">
+        Camera rental in <a href="#contact" style="color:var(--muted)">Thrissur</a> ·
+        Camera rental in <a href="#contact" style="color:var(--muted)">Chalakudy</a> ·
+        Camera rental in <a href="#contact" style="color:var(--muted)">Koratty</a> ·
+        Lens rental Thrissur · DSLR rental Kerala · Mirrorless camera hire ·
+        Affordable camera accessories rental · Studio lighting rental ·
+        Wedding camera package Thrissur · Photography equipment rental Kerala ·
+        Irinjalakuda · Kodungallur · Mala · Angamaly · Aluva · Ernakulam
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 Niram Camera & Lens Rentals. All rights reserved.</p>
+      <p>Built with ❤️ in Kerala · <a href="mailto:niramcamera@gmail.com">niramcamera@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WhatsApp Float Button ─── -->
+<div class="wa-float" id="wa-float" style="opacity:0">
+  <div class="wa-bubble" id="wa-bubble">Chat with us on WhatsApp!</div>
+  <a class="wa-btn" id="wa-btn"
+     href="https://wa.me/919995742737?text=Hi%20Niram%2C%20I%20want%20to%20enquire%20about%20equipment%20rental."
+     target="_blank" rel="noopener" title="Chat on WhatsApp"
+     aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.77.72 5.38 1.98 7.65L.5 31.5l8.07-1.96A15.47 15.47 0 0016 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.2a12.65 12.65 0 01-6.43-1.76l-.46-.27-4.79 1.16 1.18-4.65-.3-.48A12.67 12.67 0 013.3 16 12.7 12.7 0 0116 3.3 12.7 12.7 0 0128.7 16 12.7 12.7 0 0116 28.7zm6.96-9.48c-.38-.19-2.26-1.11-2.61-1.24-.35-.13-.6-.19-.85.19-.25.38-.97 1.24-1.19 1.49-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.05-1.88-1.13-1-1.89-2.23-2.11-2.61-.22-.38-.02-.58.17-.77.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.17-2.8-.31-.74-.62-.64-.85-.65h-.72c-.25 0-.66.09-1 .47-.35.38-1.32 1.29-1.32 3.14s1.35 3.65 1.54 3.9c.19.25 2.66 4.06 6.44 5.7.9.39 1.6.62 2.15.79.9.29 1.73.25 2.38.15.73-.11 2.26-.92 2.58-1.82.32-.9.32-1.67.22-1.82-.09-.16-.34-.25-.72-.44z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ─── JavaScript ─── -->
+<script>
+  /* Custom cursor */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button, .service-card, .equip-card, .pkg-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '40px'; ring.style.height = '40px'; });
+  });
+
+  /* Navbar scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* Mobile menu */
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+  });
+
+  /* Bokeh particles */
+  const canvas = document.getElementById('bokeh-canvas');
+  const count  = 18;
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement('div');
+    b.className = 'bokeh';
+    const size = 40 + Math.random() * 120;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      bottom:${-size}px;
+      animation-duration:${10 + Math.random()*20}s;
+      animation-delay:${Math.random()*15}s;
+    `;
+    canvas.appendChild(b);
+  }
+
+  /* Scroll reveal */
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => revealObs.observe(r));
+
+  /* Counter animation */
+  function animateCount(el) {
+    const target = +el.dataset.target;
+    const dur = 1800;
+    const step = target / (dur / 16);
+    let cur = 0;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur).toLocaleString();
+      if (cur >= target) clearInterval(t);
+    }, 16);
+  }
+
+  const countEls = document.querySelectorAll('.count');
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); countObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countObs.observe(el));
+
+  /* Form → WhatsApp */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const f = e.target;
+    const name      = f.querySelector('input[type="text"]').value.trim();
+    const phone     = f.querySelector('input[type="tel"]').value.trim();
+    const email     = f.querySelector('input[type="email"]').value.trim();
+    const equipment = f.querySelector('select').value;
+    const dates     = f.querySelectorAll('input[type="date"]');
+    const startDate = dates[0].value;
+    const endDate   = dates[1].value;
+    const details   = f.querySelector('textarea').value.trim();
+
+    let msg = `Hello Niram Camera Rentals! 👋\n\n`;
+    msg += `*Name:* ${name}\n`;
+    msg += `*Phone:* ${phone}\n`;
+    if (email)     msg += `*Email:* ${email}\n`;
+    if (equipment) msg += `*Equipment:* ${equipment}\n`;
+    if (startDate) msg += `*From:* ${startDate}\n`;
+    if (endDate)   msg += `*To:* ${endDate}\n`;
+    if (details)   msg += `\n*Details:* ${details}`;
+
+    const url = `https://wa.me/919995742737?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+
+    const btn = f.querySelector('.form-submit');
+    btn.textContent = '✓ Opening WhatsApp…';
+    btn.style.background = '#25d366';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      f.reset();
+    }, 3000);
+  }
+
+  /* Show WhatsApp float after 2s */
+  setTimeout(() => {
+    const wf = document.getElementById('wa-float');
+    wf.style.transition = 'opacity 0.5s';
+    wf.style.opacity = '1';
+    // Hide bubble after 6s
+    setTimeout(() => {
+      const wb = document.getElementById('wa-bubble');
+      wb.style.transition = 'opacity 0.4s';
+      wb.style.opacity = '0';
+      setTimeout(() => wb.remove(), 400);
+    }, 6000);
+  }, 2000);
+</script>
+
+</body>
+</html>
