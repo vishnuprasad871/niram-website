@@ -17,6 +17,11 @@
   <!-- Geo -->
   <meta name="geo.region" content="IN-KL" />
   <meta name="geo.placename" content="Thrissur, Kerala, India" />
+  <meta name="theme-color" content="#080808" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -26,20 +31,22 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --gold:    #d4a843;
-      --gold2:   #f5c842;
-      --dark:    #080808;
+      --coral:   #FC6062;  /* main accent */
+      --yellow:  #FECA04;  /* highlight */
+      --green:   #7CC7A9;  /* support */
+      --pink:    #FDA6A9;  /* soft accent */
+      --bg:      #080808;
       --dark2:   #111111;
       --dark3:   #1a1a1a;
-      --text:    #f0ede8;
-      --muted:   #888680;
+      --text:    #FFFFFF;
+      --muted:   #8e8c86;
       --radius:  12px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--dark);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Space Grotesk', sans-serif;
       overflow-x: hidden;
@@ -49,14 +56,14 @@
     /* ─── Custom Cursor ─── */
     .cursor {
       position: fixed; width: 12px; height: 12px;
-      background: var(--gold); border-radius: 50%;
+      background: var(--coral); border-radius: 50%;
       pointer-events: none; z-index: 9999;
       transform: translate(-50%, -50%);
       transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
     }
     .cursor-ring {
       position: fixed; width: 40px; height: 40px;
-      border: 1.5px solid var(--gold); border-radius: 50%;
+      border: 1.5px solid var(--pink); border-radius: 50%;
       pointer-events: none; z-index: 9998;
       transform: translate(-50%, -50%);
       transition: transform 0.15s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
@@ -66,50 +73,49 @@
 
     /* ─── Scrollbar ─── */
     ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--dark); }
-    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--pink) 60%, transparent); border-radius: 2px; }
 
     /* ─── Navigation ─── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
       padding: 1.2rem 5%;
       display: flex; align-items: center; justify-content: space-between;
-      transition: background 0.4s, backdrop-filter 0.4s, border-bottom 0.4s;
+      border-bottom: 1px solid transparent; transition: border-color 0.4s;
     }
-    nav.scrolled {
-      background: rgba(8,8,8,0.88);
+    nav::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      opacity: 0; transition: opacity 0.4s;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(212,168,67,0.15);
     }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem; font-weight: 900;
-      color: var(--gold); letter-spacing: 0.02em;
-      text-decoration: none;
-    }
-    .logo span { color: var(--text); font-weight: 400; font-size: 1rem; display: block; letter-spacing: 0.3em; font-family: 'Inter', sans-serif; }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    nav.scrolled { border-bottom-color: color-mix(in srgb, var(--pink) 15%, transparent); }
+    nav.scrolled::before { opacity: 1; }
+    .logo { display: inline-block; flex-shrink: 0; line-height: 0; }
+    .logo img { height: 52px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1.25rem, 2.2vw, 2.5rem); list-style: none; }
     .nav-links a {
       color: var(--text); text-decoration: none; font-size: 0.85rem;
       letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
-      position: relative; opacity: 0.8; transition: opacity 0.2s;
+      position: relative; opacity: 0.8; transition: opacity 0.2s, color 0.2s; white-space: nowrap;
     }
     .nav-links a::after {
       content: ''; position: absolute; bottom: -4px; left: 0;
-      width: 0; height: 1px; background: var(--gold);
+      width: 0; height: 1px; background: var(--coral);
       transition: width 0.3s;
     }
-    .nav-links a:hover { opacity: 1; }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { opacity: 1; color: var(--pink); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.active { opacity: 1; color: var(--coral); }
     .nav-cta {
-      background: var(--gold); color: var(--dark) !important;
+      background: var(--coral); color: var(--bg) !important;
       padding: 0.5rem 1.2rem; border-radius: 4px;
       opacity: 1 !important; font-weight: 600 !important;
       transition: background 0.2s !important;
     }
-    .nav-cta:hover { background: var(--gold2) !important; }
+    .nav-cta:hover { background: var(--pink) !important; }
     .nav-cta::after { display: none !important; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: 0; padding: 10px; position: relative; z-index: 1000; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); transition: 0.3s; }
 
     /* ─── Hero ─── */
@@ -120,15 +126,15 @@
     }
     .hero-bg {
       position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 60% 40%, rgba(212,168,67,0.08) 0%, transparent 60%),
-                  radial-gradient(ellipse at 20% 80%, rgba(212,168,67,0.05) 0%, transparent 50%),
-                  var(--dark);
+      background: radial-gradient(ellipse at 60% 40%, color-mix(in srgb, var(--coral) 8%, transparent) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, color-mix(in srgb, var(--pink) 5%, transparent) 0%, transparent 50%),
+                  var(--bg);
     }
     /* Bokeh circles */
     .bokeh-canvas { position: absolute; inset: 0; overflow: hidden; }
     .bokeh {
       position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, rgba(212,168,67,0.25) 0%, transparent 70%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--coral) 20%, transparent) 0%, transparent 70%);
       animation: float-bokeh linear infinite;
     }
     @keyframes float-bokeh {
@@ -141,17 +147,20 @@
     .grid-lines {
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(212,168,67,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(212,168,67,0.04) 1px, transparent 1px);
+        linear-gradient(color-mix(in srgb, var(--pink) 4%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--pink) 4%, transparent) 1px, transparent 1px);
       background-size: 80px 80px;
     }
     /* Shutter ring */
     .shutter-ring {
       position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
       width: min(500px, 50vw); height: min(500px, 50vw);
-      opacity: 0.12;
+      opacity: 0.18;
     }
-    .shutter-ring circle { fill: none; stroke: var(--gold); }
+    .shutter-ring circle { fill: none; stroke: var(--pink); }
+    .shutter-ring .r1 { stroke: var(--coral); }
+    .shutter-ring .r2 { stroke: var(--yellow); }
+    .shutter-ring .r3 { stroke: var(--green); }
     .shutter-ring .r1 { animation: spin 40s linear infinite; transform-origin: center; transform-box: fill-box; }
     .shutter-ring .r2 { animation: spin 25s linear infinite reverse; transform-origin: center; transform-box: fill-box; }
     .shutter-ring .r3 { animation: spin 60s linear infinite; transform-origin: center; transform-box: fill-box; }
@@ -163,11 +172,11 @@
     }
     .hero-eyebrow {
       font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1.5rem;
+      color: var(--pink); margin-bottom: 1.5rem;
       display: flex; align-items: center; gap: 1rem;
       opacity: 0; animation: fade-up 0.8s 0.3s forwards;
     }
-    .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+    .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--pink); }
     .hero-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(3rem, 7vw, 6rem);
@@ -180,7 +189,7 @@
       opacity: 0; transform: translateY(100%);
       animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .hero-title .gold { color: var(--gold); }
+    .hero-title .accent { color: var(--coral); }
     .hero-desc {
       font-size: 1.05rem; color: var(--muted); line-height: 1.8;
       max-width: 500px; margin-bottom: 2.5rem;
@@ -191,21 +200,21 @@
       opacity: 0; animation: fade-up 0.8s 1.2s forwards;
     }
     .btn-primary {
-      background: var(--gold); color: var(--dark);
+      background: var(--coral); color: var(--bg);
       padding: 0.9rem 2rem; border-radius: 4px;
       text-decoration: none; font-weight: 700; font-size: 0.9rem;
       letter-spacing: 0.05em; transition: background 0.2s, transform 0.2s;
       display: inline-flex; align-items: center; gap: 0.5rem;
     }
-    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-primary:hover { background: var(--pink); transform: translateY(-2px); }
     .btn-outline {
-      border: 1px solid rgba(212,168,67,0.5); color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--pink) 50%, transparent); color: var(--coral);
       padding: 0.9rem 2rem; border-radius: 4px;
       text-decoration: none; font-weight: 500; font-size: 0.9rem;
       letter-spacing: 0.05em; transition: border-color 0.2s, background 0.2s, transform 0.2s;
       display: inline-flex; align-items: center; gap: 0.5rem;
     }
-    .btn-outline:hover { border-color: var(--gold); background: rgba(212,168,67,0.08); transform: translateY(-2px); }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); background: color-mix(in srgb, var(--pink) 8%, transparent); transform: translateY(-2px); }
     .hero-scroll {
       position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -213,7 +222,7 @@
     }
     .hero-scroll span { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
     .scroll-line {
-      width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+      width: 1px; height: 50px; background: linear-gradient(to bottom, var(--coral), transparent);
       animation: scroll-pulse 2s ease-in-out infinite;
     }
     @keyframes scroll-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
@@ -221,8 +230,8 @@
     /* ─── Stats Bar ─── */
     #stats {
       background: var(--dark3);
-      border-top: 1px solid rgba(212,168,67,0.1);
-      border-bottom: 1px solid rgba(212,168,67,0.1);
+      border-top: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
       padding: 3rem 5%;
     }
     .stats-grid {
@@ -234,7 +243,7 @@
     .stat-num {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 900;
-      color: var(--gold); line-height: 1;
+      color: var(--yellow); line-height: 1;
       display: flex; align-items: baseline; justify-content: center; gap: 0.2rem;
     }
     .stat-num .plus { font-size: 0.6em; }
@@ -245,16 +254,16 @@
     .section-inner { max-width: 1100px; margin: 0 auto; }
     .section-tag {
       font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1rem;
+      color: var(--pink); margin-bottom: 1rem;
       display: flex; align-items: center; gap: 0.8rem;
     }
-    .section-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--pink); }
     .section-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
       line-height: 1.15; margin-bottom: 1rem;
     }
-    .section-title .gold { color: var(--gold); }
+    .section-title .accent { color: var(--coral); }
     .section-sub { color: var(--muted); line-height: 1.8; max-width: 560px; font-size: 0.95rem; }
 
     /* ─── Reveal animation ─── */
@@ -288,65 +297,69 @@
     @keyframes blade-spin { to { transform: rotate(360deg); } }
     .aperture-inner {
       position: absolute; inset: 25%;
-      background: var(--dark); border-radius: 50%;
+      background: var(--bg); border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       flex-direction: column; text-align: center;
     }
-    .aperture-inner .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .aperture-inner .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--pink); }
     .aperture-inner .small { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
     .about-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
     .feature-row {
       display: flex; gap: 1rem; align-items: flex-start;
       padding: 1.2rem; border-radius: var(--radius);
-      border: 1px solid rgba(212,168,67,0.08);
-      background: rgba(212,168,67,0.02);
+      border: 1px solid color-mix(in srgb, var(--green) 15%, transparent);
+      background: color-mix(in srgb, var(--green) 3%, transparent);
       transition: border-color 0.3s, background 0.3s;
     }
-    .feature-row:hover { border-color: rgba(212,168,67,0.25); background: rgba(212,168,67,0.05); }
+    .feature-row:hover { border-color: color-mix(in srgb, var(--pink) 30%, transparent); background: color-mix(in srgb, var(--pink) 5%, transparent); }
     .feature-icon {
       width: 40px; height: 40px; border-radius: 8px;
-      background: rgba(212,168,67,0.12); display: grid; place-items: center;
-      flex-shrink: 0; color: var(--gold); font-size: 1.1rem;
+      background: color-mix(in srgb, var(--green) 14%, transparent); display: grid; place-items: center;
+      flex-shrink: 0; color: var(--green); font-size: 1.1rem;
     }
     .feature-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
     .feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
 
     /* ─── Services ─── */
-    #services { background: var(--dark); }
+    #services { background: var(--bg); }
     .services-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem; margin-top: 3rem;
     }
     .service-card {
       background: var(--dark3); border-radius: var(--radius);
-      border: 1px solid rgba(212,168,67,0.08);
+      border: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
       padding: 2rem; position: relative; overflow: hidden;
       transition: transform 0.3s, border-color 0.3s;
     }
+    .service-card:nth-child(4n+1) { --accent: var(--coral); }
+    .service-card:nth-child(4n+2) { --accent: var(--yellow); }
+    .service-card:nth-child(4n+3) { --accent: var(--green); }
+    .service-card:nth-child(4n+4) { --accent: var(--pink); }
     .service-card::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(212,168,67,0.08) 0%, transparent 60%);
+      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 60%);
       opacity: 0; transition: opacity 0.4s;
     }
-    .service-card:hover { transform: translateY(-6px); border-color: rgba(212,168,67,0.3); }
+    .service-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
     .service-card:hover::before { opacity: 1; }
     .service-num {
       font-family: 'Playfair Display', serif;
       font-size: 3.5rem; font-weight: 900;
-      color: rgba(212,168,67,0.08); line-height: 1;
+      color: color-mix(in srgb, var(--accent) 12%, transparent); line-height: 1;
       position: absolute; top: 1rem; right: 1.5rem;
     }
     .service-icon {
       width: 52px; height: 52px; border-radius: 10px;
-      background: rgba(212,168,67,0.1); display: grid; place-items: center;
-      margin-bottom: 1.5rem; color: var(--gold); font-size: 1.4rem;
+      background: color-mix(in srgb, var(--accent) 12%, transparent); display: grid; place-items: center;
+      margin-bottom: 1.5rem; color: var(--accent); font-size: 1.4rem;
     }
     .service-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.7rem; }
     .service-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
     .service-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag {
       font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 20px;
-      border: 1px solid rgba(212,168,67,0.2); color: var(--gold);
+      border: 1px solid color-mix(in srgb, var(--accent, var(--pink)) 30%, transparent); color: var(--accent, var(--pink));
       letter-spacing: 0.05em;
     }
 
@@ -361,37 +374,37 @@
     }
     .equip-card {
       background: var(--dark3); border-radius: var(--radius);
-      border: 1px solid rgba(212,168,67,0.08);
+      border: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
       padding: 1.5rem; text-align: center;
       transition: transform 0.3s, border-color 0.3s, background 0.3s;
       cursor: default;
     }
-    .equip-card:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(212,168,67,0.3); background: rgba(212,168,67,0.03); }
+    .equip-card:hover { transform: translateY(-4px) scale(1.02); border-color: color-mix(in srgb, var(--pink) 35%, transparent); background: color-mix(in srgb, var(--pink) 4%, transparent); }
     .equip-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
-    .equip-brand { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .equip-brand { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink); margin-bottom: 0.3rem; }
     .equip-name { font-weight: 600; font-size: 0.88rem; line-height: 1.4; }
     .equip-type { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
 
     /* ─── Packages ─── */
-    #packages { background: var(--dark); }
+    #packages { background: var(--bg); }
     .packages-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem; margin-top: 3rem;
     }
     .pkg-card {
       background: var(--dark3); border-radius: var(--radius);
-      border: 1px solid rgba(212,168,67,0.1);
+      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
       padding: 2.5rem 2rem; position: relative; overflow: hidden;
       transition: transform 0.3s, border-color 0.3s;
     }
     .pkg-card.featured {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, rgba(212,168,67,0.06) 0%, var(--dark3) 60%);
+      border-color: var(--coral);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 7%, transparent) 0%, var(--dark3) 60%);
     }
     .pkg-card:hover { transform: translateY(-5px); }
     .pkg-badge {
       position: absolute; top: 1rem; right: 1rem;
-      background: var(--gold); color: var(--dark);
+      background: var(--yellow); color: var(--bg);
       font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 20px;
     }
@@ -399,21 +412,21 @@
     .pkg-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 1.5rem; }
     .pkg-price { margin-bottom: 2rem; }
     .pkg-price .from { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
-    .pkg-price .amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); }
+    .pkg-price .amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--yellow); }
     .pkg-price .period { font-size: 0.8rem; color: var(--muted); }
     .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
     .pkg-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
-    .pkg-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+    .pkg-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
     .pkg-cta {
       display: block; text-align: center;
       padding: 0.85rem; border-radius: 6px; text-decoration: none;
       font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em;
       transition: 0.2s;
     }
-    .pkg-card.featured .pkg-cta { background: var(--gold); color: var(--dark); }
-    .pkg-card.featured .pkg-cta:hover { background: var(--gold2); }
-    .pkg-card:not(.featured) .pkg-cta { border: 1px solid rgba(212,168,67,0.3); color: var(--gold); }
-    .pkg-card:not(.featured) .pkg-cta:hover { background: rgba(212,168,67,0.08); border-color: var(--gold); }
+    .pkg-card.featured .pkg-cta { background: var(--coral); color: var(--bg); }
+    .pkg-card.featured .pkg-cta:hover { background: var(--pink); }
+    .pkg-card:not(.featured) .pkg-cta { border: 1px solid color-mix(in srgb, var(--pink) 35%, transparent); color: var(--coral); }
+    .pkg-card:not(.featured) .pkg-cta:hover { background: color-mix(in srgb, var(--pink) 8%, transparent); border-color: var(--pink); color: var(--pink); }
 
     /* ─── Why Us ─── */
     #why { background: var(--dark2); }
@@ -425,14 +438,14 @@
     .why-item { display: flex; gap: 1.5rem; }
     .why-num {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 900; color: rgba(212,168,67,0.3);
+      font-size: 2rem; font-weight: 900; color: var(--green);
       line-height: 1; min-width: 40px;
     }
     .why-text h3 { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
     .why-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
     .why-visual {
       background: var(--dark3); border-radius: 16px;
-      border: 1px solid rgba(212,168,67,0.1);
+      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
       padding: 3rem; display: flex; flex-direction: column; gap: 1.5rem;
     }
     .lens-graphic {
@@ -441,27 +454,27 @@
     }
     .lens-ring {
       position: absolute; border-radius: 50%;
-      border: 1px solid rgba(212,168,67,0.2);
+      border: 1px solid color-mix(in srgb, var(--pink) 22%, transparent);
       animation: pulse-ring 3s ease-in-out infinite;
     }
     .lens-ring:nth-child(1) { inset: 0; animation-delay: 0s; }
     .lens-ring:nth-child(2) { inset: 12%; animation-delay: 0.4s; }
     .lens-ring:nth-child(3) { inset: 24%; animation-delay: 0.8s; }
-    .lens-ring:nth-child(4) { inset: 36%; animation-delay: 1.2s; background: rgba(212,168,67,0.05); }
-    .lens-ring:nth-child(5) { inset: 48%; animation-delay: 1.6s; background: rgba(212,168,67,0.1); }
-    .lens-center { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--gold); text-align: center; }
+    .lens-ring:nth-child(4) { inset: 36%; animation-delay: 1.2s; background: color-mix(in srgb, var(--pink) 5%, transparent); }
+    .lens-ring:nth-child(5) { inset: 48%; animation-delay: 1.6s; background: color-mix(in srgb, var(--pink) 10%, transparent); }
+    .lens-center { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--pink); text-align: center; }
     @keyframes pulse-ring { 0%,100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
     .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .why-stat {
-      background: rgba(212,168,67,0.04); border-radius: 10px;
-      border: 1px solid rgba(212,168,67,0.1);
+      background: color-mix(in srgb, var(--pink) 4%, transparent); border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
       padding: 1rem; text-align: center;
     }
-    .why-stat .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .why-stat .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--yellow); }
     .why-stat .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.2rem; }
 
     /* ─── Brands ─── */
-    #brands { background: var(--dark); padding: 3rem 5%; }
+    #brands { background: var(--bg); padding: 3rem 5%; }
     .brands-inner { max-width: 1100px; margin: 0 auto; }
     .brands-label { text-align: center; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
     .brands-row {
@@ -470,25 +483,33 @@
     }
     .brand-name {
       font-family: 'Playfair Display', serif; font-size: 1.4rem;
-      font-weight: 900; color: rgba(240,237,232,0.15);
+      font-weight: 900; color: var(--muted);
       letter-spacing: 0.1em; text-transform: uppercase;
       transition: color 0.3s; cursor: default;
     }
-    .brand-name:hover { color: rgba(212,168,67,0.6); }
+    .brand-name:hover { color: var(--pink); }
 
     /* ─── Store Gallery ─── */
-    #store { background: var(--dark); }
+    #store { background: var(--bg); }
     .store-grid {
       display: grid; grid-template-columns: 1.5fr 1.5fr 1.333fr;
       gap: 1rem; margin-top: 3rem;
     }
     .store-photo {
       display: block; position: relative; overflow: hidden; aspect-ratio: 3/2;
-      border-radius: var(--radius); border: 1px solid rgba(212,168,67,0.15);
+      border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--pink) 18%, transparent);
     }
     .store-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
     .store-photo:hover img { transform: scale(1.05); }
     .store-photo.tall { grid-column: 3; grid-row: 1 / span 2; aspect-ratio: auto; }
+    .reel { max-width: 340px; margin: 4rem auto 0; text-align: center; }
+    .reel h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; }
+    .reel video {
+      display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: var(--dark3);
+      border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--pink) 18%, transparent);
+    }
+    .reel video:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    .reel a { display: inline-block; margin-top: 1rem; color: var(--pink); font-size: 0.85rem; }
     .lightbox {
       margin: auto; padding: 0; border: none; background: transparent;
       max-width: 94vw; max-height: 94vh; overflow: visible; cursor: zoom-out;
@@ -498,7 +519,7 @@
     .lightbox button {
       position: fixed; top: 50%; transform: translateY(-50%);
       width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-      background: rgba(8,8,8,0.7); border: 1px solid var(--gold); color: var(--gold); font-size: 1.4rem;
+      background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--pink); color: var(--pink); font-size: 1.4rem;
     }
     .lightbox .prev { left: 1rem; }
     .lightbox .next { right: 1rem; }
@@ -514,14 +535,14 @@
     .contact-card {
       display: flex; gap: 1.2rem; align-items: flex-start;
       padding: 1.5rem; border-radius: var(--radius);
-      background: var(--dark3); border: 1px solid rgba(212,168,67,0.08);
+      background: var(--dark3); border: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
       transition: border-color 0.3s; text-decoration: none; color: var(--text);
     }
-    .contact-card:hover { border-color: rgba(212,168,67,0.3); }
+    .contact-card:hover { border-color: color-mix(in srgb, var(--pink) 40%, transparent); }
     .contact-card-icon {
       width: 44px; height: 44px; border-radius: 10px;
-      background: rgba(212,168,67,0.1); display: grid; place-items: center;
-      flex-shrink: 0; color: var(--gold); font-size: 1.2rem;
+      background: color-mix(in srgb, var(--pink) 12%, transparent); display: grid; place-items: center;
+      flex-shrink: 0; color: var(--pink); font-size: 1.2rem;
     }
     .contact-card-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
     .contact-card-value { font-weight: 600; font-size: 0.95rem; }
@@ -529,33 +550,34 @@
 
     .contact-form-wrap {
       background: var(--dark3); border-radius: 16px;
-      border: 1px solid rgba(212,168,67,0.1);
+      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
       padding: 2.5rem;
     }
     .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
     .form-group { margin-bottom: 1.2rem; }
     .form-group label { display: block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(212,168,67,0.15); border-radius: 8px;
+      width: 100%; background: color-mix(in srgb, var(--text) 3%, transparent);
+      border: 1px solid color-mix(in srgb, var(--pink) 18%, transparent); border-radius: 8px;
       padding: 0.8rem 1rem; color: var(--text);
       font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem;
       transition: border-color 0.2s, background 0.2s; outline: none;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--gold); background: rgba(212,168,67,0.04);
+      border-color: var(--coral); background: color-mix(in srgb, var(--coral) 5%, transparent);
     }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
     .form-group textarea { resize: vertical; min-height: 100px; }
     .form-group select option { background: var(--dark2); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-submit {
-      width: 100%; background: var(--gold); color: var(--dark);
+      width: 100%; background: var(--coral); color: var(--bg);
       border: none; padding: 0.95rem; border-radius: 8px;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em;
       cursor: pointer; transition: background 0.2s, transform 0.2s;
     }
-    .form-submit:hover { background: var(--gold2); transform: translateY(-1px); }
+    .form-submit:hover { background: var(--pink); transform: translateY(-1px); }
     .hours-note {
       font-size: 0.78rem; color: var(--muted); text-align: center;
       margin-top: 1rem; line-height: 1.6;
@@ -563,7 +585,7 @@
 
     /* ─── Footer ─── */
     footer {
-      background: var(--dark); border-top: 1px solid rgba(212,168,67,0.1);
+      background: var(--bg); border-top: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
       padding: 4rem 5% 2rem;
     }
     .footer-inner { max-width: 1100px; margin: 0 auto; }
@@ -571,32 +593,31 @@
       display: grid; grid-template-columns: 1.5fr 1fr 1fr;
       gap: 3rem; margin-bottom: 3rem;
     }
-    .footer-brand .logo { font-size: 1.3rem; display: block; margin-bottom: 0.3rem; text-decoration: none; }
     .footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; max-width: 280px; }
     .footer-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
     .social-link {
       width: 36px; height: 36px; border-radius: 8px;
-      border: 1px solid rgba(212,168,67,0.2); display: grid; place-items: center;
+      border: 1px solid color-mix(in srgb, var(--pink) 22%, transparent); display: grid; place-items: center;
       color: var(--muted); text-decoration: none; font-size: 0.9rem;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
-    .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,168,67,0.08); }
-    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .social-link:hover { border-color: var(--pink); color: var(--pink); background: color-mix(in srgb, var(--pink) 8%, transparent); }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 1.2rem; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
     .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
-    .footer-col ul li a:hover { color: var(--text); }
+    .footer-col ul li a:hover { color: var(--pink); }
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.06);
+      border-top: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
       padding-top: 1.5rem;
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 1rem;
     }
     .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
-    .footer-bottom a { color: var(--gold); text-decoration: none; }
+    .footer-bottom a { color: var(--pink); text-decoration: none; }
 
     /* ─── Marquee strip ─── */
     .marquee-wrap {
-      background: var(--gold); padding: 0.6rem 0; overflow: hidden;
+      background: var(--coral); padding: 0.6rem 0; overflow: hidden;
     }
     .marquee-track {
       display: flex; gap: 3rem;
@@ -605,7 +626,7 @@
     }
     .marquee-track span {
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--dark);
+      text-transform: uppercase; color: var(--bg);
       display: flex; align-items: center; gap: 1rem;
     }
     .marquee-track span::after { content: '✦'; opacity: 0.4; }
@@ -617,7 +638,7 @@
       display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
     }
     .wa-bubble {
-      background: #fff; color: #111; font-size: 0.8rem;
+      background: var(--text); color: var(--bg); font-size: 0.8rem;
       padding: 0.6rem 1rem; border-radius: 20px 20px 4px 20px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.3);
       white-space: nowrap; font-weight: 500;
@@ -639,6 +660,9 @@
     /* ─── Keyframes ─── */
     @keyframes fade-up { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
     @keyframes slide-up { from { opacity:0; transform:translateY(100%); } to { opacity:1; transform:translateY(0); } }
+
+    /* ─── Keyboard focus ─── */
+    :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
     /* ─── Responsive ─── */
     @media (max-width: 1024px) {
@@ -664,6 +688,7 @@
       .form-row { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; gap: 2rem; }
       .footer-bottom { flex-direction: column; text-align: center; }
+      .logo img { height: 40px; }
       .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
       .shutter-ring { display: none; }
       .brands-row { gap: 2rem; }
@@ -686,10 +711,7 @@
 
 <!-- ─── Navigation ─── -->
 <nav id="nav">
-  <a href="#hero" class="logo">
-    NIRAM
-    <span>Camera & Lens Rentals</span>
-  </a>
+  <a href="#hero" class="logo"><img src="logo-light-text.svg" width="384" height="212" alt="Niram Camera Rentals" /></a>
   <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
@@ -698,9 +720,9 @@
     <li><a href="#store">Our Store</a></li>
     <li><a href="#contact" class="nav-cta">Book Now</a></li>
   </ul>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+  <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <!-- ─── Hero ─── -->
@@ -717,7 +739,7 @@
     <circle class="r3" cx="200" cy="200" r="80" stroke-width="0.6" stroke-dasharray="12 4"/>
     <circle cx="200" cy="200" r="40" stroke-width="1.5"/>
     <!-- Aperture blades -->
-    <g class="aperture-blade" stroke-width="0.4" stroke="rgba(212,168,67,0.6)">
+    <g class="aperture-blade" stroke-width="0.4" style="stroke: color-mix(in srgb, var(--pink) 60%, transparent)">
       <line x1="200" y1="5"   x2="200" y2="395"/>
       <line x1="5"   y1="200" x2="395" y2="200"/>
       <line x1="70"  y1="70"  x2="330" y2="330"/>
@@ -728,11 +750,11 @@
   <div class="hero-content">
     <p class="hero-eyebrow">Thrissur · Chalakudy · Koratty · Kerala</p>
     <h1 class="hero-title">
-      <span class="line"><span class="word" style="animation-delay:0.4s">Capture</span>&nbsp;<span class="word gold" style="animation-delay:0.5s">Every</span></span>
+      <span class="line"><span class="word" style="animation-delay:0.4s">Capture</span>&nbsp;<span class="word accent" style="animation-delay:0.5s">Every</span></span>
       <span class="line"><span class="word" style="animation-delay:0.6s">Moment</span>&nbsp;<span class="word" style="animation-delay:0.7s">with</span></span>
-      <span class="line"><span class="word gold" style="animation-delay:0.8s">Premium</span>&nbsp;<span class="word" style="animation-delay:0.9s">Gear</span></span>
+      <span class="line"><span class="word accent" style="animation-delay:0.8s">Premium</span>&nbsp;<span class="word" style="animation-delay:0.9s">Gear</span></span>
     </h1>
-    <p class="hero-desc">Affordable camera &amp; lens rentals in <strong style="color:var(--gold);font-weight:600">Thrissur, Chalakudy &amp; Koratty</strong>. DSLR, mirrorless, lenses, lighting &amp; accessories — meticulously maintained, delivered to your door across Kerala.</p>
+    <p class="hero-desc">Affordable camera &amp; lens rentals in <strong style="color:var(--coral);font-weight:600">Thrissur, Chalakudy &amp; Koratty</strong>. DSLR, mirrorless, lenses, lighting &amp; accessories — meticulously maintained, delivered to your door across Kerala.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -804,17 +826,17 @@
           <svg viewBox="0 0 300 300">
             <defs>
               <radialGradient id="g1" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#d4a843" stop-opacity="0.3"/>
-                <stop offset="100%" stop-color="#d4a843" stop-opacity="0"/>
+                <stop offset="0%" style="stop-color: var(--pink)" stop-opacity="0.3"/>
+                <stop offset="100%" style="stop-color: var(--pink)" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <circle cx="150" cy="150" r="148" fill="none" stroke="rgba(212,168,67,0.1)" stroke-width="1"/>
-            <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(212,168,67,0.15)" stroke-width="1"/>
-            <circle cx="150" cy="150" r="90"  fill="none" stroke="rgba(212,168,67,0.2)"  stroke-width="1"/>
-            <circle cx="150" cy="150" r="60"  fill="none" stroke="rgba(212,168,67,0.3)"  stroke-width="1.5"/>
+            <circle cx="150" cy="150" r="148" fill="none" style="stroke: color-mix(in srgb, var(--pink) 10%, transparent)" stroke-width="1"/>
+            <circle cx="150" cy="150" r="120" fill="none" style="stroke: color-mix(in srgb, var(--pink) 15%, transparent)" stroke-width="1"/>
+            <circle cx="150" cy="150" r="90"  fill="none" style="stroke: color-mix(in srgb, var(--pink) 20%, transparent)"  stroke-width="1"/>
+            <circle cx="150" cy="150" r="60"  fill="none" style="stroke: color-mix(in srgb, var(--pink) 30%, transparent)"  stroke-width="1.5"/>
             <circle cx="150" cy="150" r="148" fill="url(#g1)"/>
             <!-- Aperture blades visual -->
-            <g class="aperture-blade" stroke="rgba(212,168,67,0.25)" stroke-width="0.8" fill="none">
+            <g class="aperture-blade" style="stroke: color-mix(in srgb, var(--pink) 25%, transparent)" stroke-width="0.8" fill="none">
               <path d="M150 2 A148 148 0 0 1 290 100 L150 150 Z"/>
               <path d="M290 100 A148 148 0 0 1 280 250 L150 150 Z"/>
               <path d="M280 250 A148 148 0 0 1 150 298 L150 150 Z"/>
@@ -832,7 +854,7 @@
 
       <div>
         <p class="section-tag reveal">Who We Are</p>
-        <h2 class="section-title reveal reveal-delay-1">Kerala's Trusted <span class="gold">Camera Rental</span> Partner</h2>
+        <h2 class="section-title reveal reveal-delay-1">Kerala's Trusted <span class="accent">Camera Rental</span> Partner</h2>
         <p class="section-sub reveal reveal-delay-2">Based in Kerala, Niram Camera and Lens Rentals offers meticulously maintained professional photography equipment. Whether you're shooting a wedding, commercial project, or personal shoot — we have the gear you need.</p>
 
         <div class="about-features">
@@ -867,7 +889,7 @@
 <section id="services">
   <div class="section-inner">
     <p class="section-tag reveal">What We Offer</p>
-    <h2 class="section-title reveal reveal-delay-1">Professional <span class="gold">Equipment</span> for Every Shot</h2>
+    <h2 class="section-title reveal reveal-delay-1">Professional <span class="accent">Equipment</span> for Every Shot</h2>
 
     <div class="services-grid">
       <div class="service-card reveal reveal-delay-1">
@@ -957,7 +979,7 @@
     <div class="equip-header">
       <div>
         <p class="section-tag reveal">Our Fleet</p>
-        <h2 class="section-title reveal reveal-delay-1">Featured <span class="gold">Gear</span></h2>
+        <h2 class="section-title reveal reveal-delay-1">Featured <span class="accent">Gear</span></h2>
       </div>
       <p class="section-sub reveal reveal-delay-2">50+ rental items — all professionally maintained and ready for your next project.</p>
     </div>
@@ -1035,7 +1057,7 @@
 <section id="packages">
   <div class="section-inner">
     <p class="section-tag reveal">Pricing</p>
-    <h2 class="section-title reveal reveal-delay-1">Rental <span class="gold">Packages</span></h2>
+    <h2 class="section-title reveal reveal-delay-1">Rental <span class="accent">Packages</span></h2>
     <p class="section-sub reveal reveal-delay-2">Flexible rental options for every budget and project. Contact us for a custom quote.</p>
 
     <div class="packages-grid">
@@ -1104,7 +1126,7 @@
     <div class="why-grid">
       <div>
         <p class="section-tag reveal">Why Choose Us</p>
-        <h2 class="section-title reveal reveal-delay-1">The Niram <span class="gold">Difference</span></h2>
+        <h2 class="section-title reveal reveal-delay-1">The Niram <span class="accent">Difference</span></h2>
         <div class="why-list">
           <div class="why-item reveal reveal-delay-2">
             <div class="why-num">01</div>
@@ -1145,7 +1167,7 @@
           <div class="lens-ring"></div>
           <div class="lens-ring"></div>
           <div class="lens-center">
-            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold)">f/1.4</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--pink)">f/1.4</div>
             <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">Precision Glass</div>
           </div>
         </div>
@@ -1176,7 +1198,7 @@
 <section id="store">
   <div class="section-inner">
     <p class="section-tag reveal">Visit Us</p>
-    <h2 class="section-title reveal reveal-delay-1">Our <span class="gold">Store</span></h2>
+    <h2 class="section-title reveal reveal-delay-1">Our <span class="accent">Store</span></h2>
     <p class="section-sub reveal reveal-delay-2">Drop by our shop at Konoor, Koratty (680308) to see the gear and pick up your rental.</p>
 
     <div class="store-grid">
@@ -1198,6 +1220,13 @@
     </div>
   </div>
 
+  <div class="reel reveal">
+    <h3>Grand Opening</h3>
+    <video id="reel" src="videos/grand-opening.mp4" poster="videos/grand-opening-poster.jpg" width="720" height="1280"
+           controls muted loop playsinline preload="none" aria-label="Video of the Niram Camera Rentals grand opening"></video>
+    <a href="https://www.instagram.com/niram_camrentals/" target="_blank" rel="noopener">Follow @niram_camrentals on Instagram</a>
+  </div>
+
   <dialog class="lightbox" id="lightbox" aria-label="Store photo viewer">
     <img alt="" />
     <button type="button" class="prev" aria-label="Previous photo">‹</button>
@@ -1210,7 +1239,7 @@
 <section id="contact">
   <div class="section-inner">
     <p class="section-tag reveal">Get In Touch</p>
-    <h2 class="section-title reveal reveal-delay-1">Book Your <span class="gold">Equipment</span></h2>
+    <h2 class="section-title reveal reveal-delay-1">Book Your <span class="accent">Equipment</span></h2>
     <p class="section-sub reveal reveal-delay-2">Ready to rent? Fill the form or reach out directly — we'll get back to you within hours.</p>
 
     <div class="contact-grid">
@@ -1246,11 +1275,11 @@
             <div class="contact-card-value">niramcamera@gmail.com<small>We respond within a few hours</small></div>
           </div>
         </a>
-        <a href="https://www.instagram.com/niram_creative_media/" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-4">
+        <a href="https://www.instagram.com/niram_camrentals/" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-4">
           <div class="contact-card-icon">📸</div>
           <div>
             <div class="contact-card-label">Instagram</div>
-            <div class="contact-card-value">@niram_creative_media<small>Follow us for gear &amp; inspiration</small></div>
+            <div class="contact-card-value">@niram_camrentals<small>Follow us for gear &amp; inspiration</small></div>
           </div>
         </a>
         <div class="contact-card reveal reveal-delay-5" style="cursor:default">
@@ -1318,11 +1347,10 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#hero" class="logo">NIRAM</a>
-        <span style="font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted)">Camera & Lens Rentals</span>
+        <a href="#hero" class="logo"><img src="logo-light-text.svg" width="384" height="212" alt="Niram Camera Rentals" /></a>
         <p>Affordable camera &amp; lens rentals in Thrissur, Chalakudy, Koratty and across Kerala. Trusted by 500+ photographers &amp; filmmakers for DSLR, mirrorless, lenses, lighting &amp; accessories.</p>
         <div class="footer-socials">
-          <a href="https://www.instagram.com/niram_creative_media/" target="_blank" rel="noopener" class="social-link" title="Instagram">
+          <a href="https://www.instagram.com/niram_camrentals/" target="_blank" rel="noopener" class="social-link" title="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
           <a href="https://wa.me/919995742737" target="_blank" rel="noopener" class="social-link" title="WhatsApp">
@@ -1359,8 +1387,8 @@
     </div>
 
     <!-- SEO locations -->
-    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;margin-bottom:1.5rem;">
-      <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Areas We Serve</p>
+    <div style="border-top:1px solid color-mix(in srgb, var(--text) 6%, transparent);padding-top:2rem;margin-bottom:1.5rem;">
+      <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;">Areas We Serve</p>
       <p style="font-size:0.78rem;color:var(--muted);line-height:1.9;max-width:900px;">
         Camera rental in <a href="#contact" style="color:var(--muted)">Thrissur</a> ·
         Camera rental in <a href="#contact" style="color:var(--muted)">Chalakudy</a> ·
@@ -1423,12 +1451,26 @@
   });
 
   /* Mobile menu */
-  function toggleMenu() {
-    document.getElementById('nav-links').classList.toggle('open');
+  const menu = document.getElementById('nav-links');
+  const burger = document.getElementById('hamburger');
+  function toggleMenu(open = !menu.classList.contains('open')) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
   }
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
-  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+
+  /* Highlight the menu link for the section in view */
+  const links = [...menu.querySelectorAll('a:not(.nav-cta)')];
+  function markActive() {
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(sec => {
+      if (sec.getBoundingClientRect().top <= window.innerHeight * 0.4) current = '#' + sec.id;
+    });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
+  }
+  window.addEventListener('scroll', markActive, { passive: true });
+  markActive();
 
   /* Bokeh particles */
   const canvas = document.getElementById('bokeh-canvas');
@@ -1494,6 +1536,18 @@
     if (e.key === 'ArrowRight') showShot(shot + 1);
   });
 
+  /* Reel: play muted while on screen, respect a manual pause */
+  const reel = document.getElementById('reel');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let autoPaused = false, userPaused = false;
+    reel.addEventListener('pause', () => { userPaused = !autoPaused; autoPaused = false; });
+    reel.addEventListener('play', () => { userPaused = false; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!userPaused) reel.play().catch(() => {}); }
+      else if (!reel.paused) { autoPaused = true; reel.pause(); }
+    }, { threshold: 0.5 }).observe(reel);
+  }
+
   /* Form → WhatsApp */
   function handleSubmit(e) {
     e.preventDefault();
@@ -1521,7 +1575,7 @@
 
     const btn = f.querySelector('.form-submit');
     btn.textContent = '✓ Opening WhatsApp…';
-    btn.style.background = '#25d366';
+    btn.style.background = 'var(--green)';
     setTimeout(() => {
       btn.textContent = 'Send Enquiry →';
       btn.style.background = '';
