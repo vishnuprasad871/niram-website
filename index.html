@@ -496,6 +496,17 @@
 
     /* ─── Store Gallery ─── */
     #store { background: var(--bg); }
+    .branch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+    .branch-card {
+      display: flex; flex-direction: column; gap: 0.8rem; padding: 1.5rem;
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--pink) 36%, transparent);
+    }
+    .branch-card h3 { font-weight: 700; font-size: 1.05rem; }
+    .branch-card address, .branch-card p { font-style: normal; font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .branch-card strong { color: var(--text); font-weight: 600; }
+    .branch-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.4rem; }
+    .branch-actions a { padding: 0.7rem 1.2rem; font-size: 0.85rem; }
     .store-grid {
       display: grid; grid-template-columns: 1.5fr 1.5fr 1.333fr;
       gap: 1rem; margin-top: 3rem;
@@ -699,7 +710,7 @@
       .shutter-ring { display: none; }
       .brands-row { gap: 2rem; }
       .equip-header { flex-direction: column; align-items: flex-start; }
-      .store-grid { grid-template-columns: 1fr; }
+      .branch-grid, .store-grid { grid-template-columns: 1fr; }
       .store-photo.tall { grid-column: auto; grid-row: auto; aspect-ratio: 2/3; }
     }
     @media (max-width: 480px) {
@@ -707,6 +718,131 @@
       .equip-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://niramcamerarental.com/#branch-koratty-temple-road",
+        "name": "Niram Camera & Lens Rentals, Koratty - Temple Road",
+        "url": "https://niramcamerarental.com/#store",
+        "telephone": "+919995742737",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sree Mahadeva Temple Rd",
+          "addressLocality": "Koratty",
+          "addressRegion": "Kerala",
+          "postalCode": "680308",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "16:00"
+          }
+        ],
+        "hasMap": "https://share.google/sN5S3afbsngC8XmIL"
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://niramcamerarental.com/#branch-koratty-konoor-road",
+        "name": "Niram Camera & Lens Rentals, Koratty - Konoor Road",
+        "url": "https://niramcamerarental.com/#store",
+        "image": "https://niramcamerarental.com/images/store-front.jpg",
+        "telephone": "+919995742737",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Konoor Rd, opp. St. Joseph's Syro-Malabar Church",
+          "addressLocality": "Koratty",
+          "addressRegion": "Kerala",
+          "postalCode": "680308",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "16:00"
+          }
+        ],
+        "hasMap": "https://share.google/sYsiWb4fzM6zZhnIB"
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://niramcamerarental.com/#branch-annanad",
+        "name": "Niram Camera & Lens Rentals, Annanad",
+        "url": "https://niramcamerarental.com/#store",
+        "telephone": "+919995742737",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Muringoor-Kadukutty Rd",
+          "addressLocality": "Annanad",
+          "addressRegion": "Kerala",
+          "postalCode": "680309",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "10:00",
+            "closes": "16:00"
+          }
+        ],
+        "hasMap": "https://share.google/uy8MdClcXRqwBljCu"
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -723,7 +859,7 @@
     <li><a href="#services">Services</a></li>
     <li><a href="#equipment">Equipment</a></li>
     <li><a href="#packages">Packages</a></li>
-    <li><a href="#store">Our Store</a></li>
+    <li><a href="#store">Our Branches</a></li>
     <li><a href="#contact" class="nav-cta">Book Now</a></li>
   </ul>
   <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
@@ -1204,8 +1340,38 @@
 <section id="store">
   <div class="section-inner">
     <p class="section-tag reveal">Visit Us</p>
-    <h2 class="section-title reveal reveal-delay-1">Our <span class="accent">Store</span></h2>
-    <p class="section-sub reveal reveal-delay-2">Drop by our shop at Konoor, Koratty (680308) to see the gear and pick up your rental.</p>
+    <h2 class="section-title reveal reveal-delay-1">Our <span class="accent">Branches</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Drop by our branches at Temple Road, Koratty; Konoor Road, Koratty; and Annanad to see the gear and pick up your rental.</p>
+
+    <div class="branch-grid">
+      <div class="branch-card reveal reveal-delay-1">
+        <h3>Koratty - Temple Road</h3>
+        <address>Sree Mahadeva Temple Rd, Koratty 680308</address>
+        <p><strong>Phone:</strong> +91 99957 42737<br /><strong>Hours:</strong> Mon–Fri 9AM–6PM, Sat–Sun 10AM–4PM</p>
+        <div class="branch-actions">
+          <a href="tel:+919995742737" class="btn-primary" aria-label="Call Koratty - Temple Road">Call</a>
+          <a href="https://share.google/sN5S3afbsngC8XmIL" target="_blank" rel="noopener" class="btn-outline" aria-label="Get directions to Koratty - Temple Road">Get Directions</a>
+        </div>
+      </div>
+      <div class="branch-card reveal reveal-delay-2">
+        <h3>Koratty - Konoor Road</h3>
+        <address>Konoor Rd, opp. St. Joseph's Syro-Malabar Church, Koratty 680308</address>
+        <p><strong>Phone:</strong> +91 99957 42737<br /><strong>Hours:</strong> Mon–Fri 9AM–6PM, Sat–Sun 10AM–4PM</p>
+        <div class="branch-actions">
+          <a href="tel:+919995742737" class="btn-primary" aria-label="Call Koratty - Konoor Road">Call</a>
+          <a href="https://share.google/sYsiWb4fzM6zZhnIB" target="_blank" rel="noopener" class="btn-outline" aria-label="Get directions to Koratty - Konoor Road">Get Directions</a>
+        </div>
+      </div>
+      <div class="branch-card reveal reveal-delay-3">
+        <h3>Annanad</h3>
+        <address>Muringoor-Kadukutty Rd, Annanad 680309</address>
+        <p><strong>Phone:</strong> +91 99957 42737<br /><strong>Hours:</strong> Mon–Fri 9AM–6PM, Sat–Sun 10AM–4PM</p>
+        <div class="branch-actions">
+          <a href="tel:+919995742737" class="btn-primary" aria-label="Call Annanad">Call</a>
+          <a href="https://share.google/uy8MdClcXRqwBljCu" target="_blank" rel="noopener" class="btn-outline" aria-label="Get directions to Annanad">Get Directions</a>
+        </div>
+      </div>
+    </div>
 
     <div class="store-grid">
       <a href="images/store-front.jpg" class="store-photo reveal reveal-delay-1">
@@ -1375,7 +1541,7 @@
           <li><a href="#services">Our Services</a></li>
           <li><a href="#equipment">Equipment</a></li>
           <li><a href="#packages">Packages & Pricing</a></li>
-          <li><a href="#store">Our Store</a></li>
+          <li><a href="#store">Our Branches</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
