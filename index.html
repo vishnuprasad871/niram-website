@@ -13,6 +13,7 @@
   <meta property="og:description" content="Affordable DSLR, mirrorless, lens & accessories rental in Thrissur, Chalakudy, Koratty, Kerala. 500+ clients. 24/7 support. 24/7 service available." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://niramcamerarental.shop/" />
+  <meta property="og:image" content="https://niramcamerarental.shop/images/store-front.jpg" />
   <!-- Geo -->
   <meta name="geo.region" content="IN-KL" />
   <meta name="geo.placename" content="Thrissur, Kerala, India" />
@@ -475,6 +476,34 @@
     }
     .brand-name:hover { color: rgba(212,168,67,0.6); }
 
+    /* ─── Store Gallery ─── */
+    #store { background: var(--dark); }
+    .store-grid {
+      display: grid; grid-template-columns: 1.5fr 1.5fr 1.333fr;
+      gap: 1rem; margin-top: 3rem;
+    }
+    .store-photo {
+      display: block; position: relative; overflow: hidden; aspect-ratio: 3/2;
+      border-radius: var(--radius); border: 1px solid rgba(212,168,67,0.15);
+    }
+    .store-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .store-photo:hover img { transform: scale(1.05); }
+    .store-photo.tall { grid-column: 3; grid-row: 1 / span 2; aspect-ratio: auto; }
+    .lightbox {
+      margin: auto; padding: 0; border: none; background: transparent;
+      max-width: 94vw; max-height: 94vh; overflow: visible; cursor: zoom-out;
+    }
+    .lightbox::backdrop { background: rgba(0,0,0,0.92); }
+    .lightbox img { display: block; max-width: 94vw; max-height: 90vh; border-radius: 8px; }
+    .lightbox button {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      background: rgba(8,8,8,0.7); border: 1px solid var(--gold); color: var(--gold); font-size: 1.4rem;
+    }
+    .lightbox .prev { left: 1rem; }
+    .lightbox .next { right: 1rem; }
+    .lightbox .close { top: 1rem; right: 1rem; transform: none; }
+
     /* ─── Contact ─── */
     #contact { background: var(--dark2); }
     .contact-grid {
@@ -613,12 +642,6 @@
 
     /* ─── Responsive ─── */
     @media (max-width: 1024px) {
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .equip-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .nav-links.open {
@@ -628,6 +651,12 @@
         gap: 2rem; z-index: 999;
       }
       .nav-links.open a { font-size: 1.2rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .equip-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
       .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .packages-grid { grid-template-columns: 1fr; }
       .services-grid { grid-template-columns: 1fr; }
@@ -639,6 +668,8 @@
       .shutter-ring { display: none; }
       .brands-row { gap: 2rem; }
       .equip-header { flex-direction: column; align-items: flex-start; }
+      .store-grid { grid-template-columns: 1fr; }
+      .store-photo.tall { grid-column: auto; grid-row: auto; aspect-ratio: 2/3; }
     }
     @media (max-width: 480px) {
       .stats-grid { grid-template-columns: 1fr 1fr; }
@@ -664,6 +695,7 @@
     <li><a href="#services">Services</a></li>
     <li><a href="#equipment">Equipment</a></li>
     <li><a href="#packages">Packages</a></li>
+    <li><a href="#store">Our Store</a></li>
     <li><a href="#contact" class="nav-cta">Book Now</a></li>
   </ul>
   <div class="hamburger" id="hamburger" onclick="toggleMenu()">
@@ -729,7 +761,7 @@
     <span>24/7 Emergency Support</span>
     <span>24/7 Service Kerala</span>
     <span>Affordable Camera Accessories</span>
-    <span>Canon · Nikon · Sony</span>
+    <span>Canon · Nikon · Sony · Fujifilm</span>
     <span>Camera Rental Thrissur</span>
     <span>Lens Rental Chalakudy</span>
     <span>Studio Lighting Rental</span>
@@ -737,7 +769,7 @@
     <span>24/7 Emergency Support</span>
     <span>24/7 Service Kerala</span>
     <span>Affordable Camera Accessories</span>
-    <span>Canon · Nikon · Sony</span>
+    <span>Canon · Nikon · Sony · Fujifilm</span>
   </div>
 </div>
 
@@ -991,6 +1023,7 @@
       <span class="brand-name">Canon</span>
       <span class="brand-name">Nikon</span>
       <span class="brand-name">Sony</span>
+      <span class="brand-name">Fujifilm</span>
       <span class="brand-name">Godox</span>
       <span class="brand-name">Manfrotto</span>
       <span class="brand-name">Sigma</span>
@@ -1139,6 +1172,40 @@
   </div>
 </section>
 
+<!-- ─── Store Gallery ─── -->
+<section id="store">
+  <div class="section-inner">
+    <p class="section-tag reveal">Visit Us</p>
+    <h2 class="section-title reveal reveal-delay-1">Our <span class="gold">Store</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Drop by our shop at Konoor, Koratty (680308) to see the gear and pick up your rental.</p>
+
+    <div class="store-grid">
+      <a href="images/store-front.jpg" class="store-photo reveal reveal-delay-1">
+        <img src="images/store-front.jpg" width="1600" height="1066" loading="lazy" alt="Niram Camera Rentals storefront and signboard at Konoor, Koratty" />
+      </a>
+      <a href="images/store-counter.jpg" class="store-photo reveal reveal-delay-2">
+        <img src="images/store-counter.jpg" width="1600" height="1066" loading="lazy" alt="Cameras, lenses, gimbals and lighting displayed inside the Niram store" />
+      </a>
+      <a href="images/store-building.jpg" class="store-photo tall reveal reveal-delay-3">
+        <img src="images/store-building.jpg" width="1066" height="1600" loading="lazy" alt="Street view of the Niram Camera Rentals shop in Koratty" />
+      </a>
+      <a href="images/store-entrance.jpg" class="store-photo reveal reveal-delay-4">
+        <img src="images/store-entrance.jpg" width="1600" height="1066" loading="lazy" alt="Glass entrance of the store decorated with marigold garlands and balloons" />
+      </a>
+      <a href="images/store-wall.jpg" class="store-photo reveal reveal-delay-5">
+        <img src="images/store-wall.jpg" width="1600" height="1066" loading="lazy" alt="Feature wall with the Niram Camera Rentals logo and equipment cases" />
+      </a>
+    </div>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Store photo viewer">
+    <img alt="" />
+    <button type="button" class="prev" aria-label="Previous photo">‹</button>
+    <button type="button" class="next" aria-label="Next photo">›</button>
+    <button type="button" class="close" aria-label="Close">×</button>
+  </dialog>
+</section>
+
 <!-- ─── Contact ─── -->
 <section id="contact">
   <div class="section-inner">
@@ -1162,6 +1229,16 @@
             <div class="contact-card-value">+91 98465 65037<small>Sat–Sun 10AM–4PM</small></div>
           </div>
         </a>
+        <div class="contact-card reveal reveal-delay-3">
+          <div class="contact-card-icon">☎️</div>
+          <div>
+            <div class="contact-card-label">More Numbers</div>
+            <div class="contact-card-value">
+              <a href="tel:+919497500737" style="color:inherit;text-decoration:none;display:block">+91 94975 00737</a>
+              <a href="tel:+919446106702" style="color:inherit;text-decoration:none;display:block">+91 94461 06702</a>
+            </div>
+          </div>
+        </div>
         <a href="mailto:niramcamera@gmail.com" class="contact-card reveal reveal-delay-3">
           <div class="contact-card-icon">✉️</div>
           <div>
@@ -1264,6 +1341,7 @@
           <li><a href="#services">Our Services</a></li>
           <li><a href="#equipment">Equipment</a></li>
           <li><a href="#packages">Packages & Pricing</a></li>
+          <li><a href="#store">Our Store</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
@@ -1394,6 +1472,27 @@
     entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); countObs.unobserve(e.target); } });
   }, { threshold: 0.5 });
   countEls.forEach(el => countObs.observe(el));
+
+  /* Store photo lightbox */
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('img');
+  const shots = [...document.querySelectorAll('.store-photo')];
+  let shot = 0;
+  function showShot(i) {
+    shot = (i + shots.length) % shots.length;
+    boxImg.src = shots[shot].href;
+    boxImg.alt = shots[shot].querySelector('img').alt;
+  }
+  shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); showShot(i); box.showModal(); }));
+  box.addEventListener('click', e => {
+    if (e.target.classList.contains('prev')) showShot(shot - 1);
+    else if (e.target.classList.contains('next')) showShot(shot + 1);
+    else box.close();
+  });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') showShot(shot - 1);
+    if (e.key === 'ArrowRight') showShot(shot + 1);
+  });
 
   /* Form → WhatsApp */
   function handleSubmit(e) {
