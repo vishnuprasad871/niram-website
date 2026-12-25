@@ -17,7 +17,7 @@
   <!-- Geo -->
   <meta name="geo.region" content="IN-KL" />
   <meta name="geo.placename" content="Thrissur, Kerala, India" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
@@ -35,11 +35,16 @@
       --yellow:  #FECA04;  /* highlight */
       --green:   #7CC7A9;  /* support */
       --pink:    #FDA6A9;  /* soft accent */
-      --bg:      #080808;
-      --dark2:   #111111;
-      --dark3:   #1a1a1a;
-      --text:    #FFFFFF;
-      --muted:   #8e8c86;
+      --bg:      #FFFFFF;
+      --ink:     #080808;  /* text on the bright fills */
+      --coral-ink:  #C42B2E;  /* deep shades for text on white */
+      --yellow-ink: #806500;
+      --green-ink:  #256F54;
+      --pink-ink:   #B23A44;
+      --alt:     #FAF6F5;
+      --card:    #FFFFFF;
+      --text:    #161514;
+      --muted:   #5f5c58;
       --radius:  12px;
     }
 
@@ -89,7 +94,7 @@
       background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(20px);
     }
-    nav.scrolled { border-bottom-color: color-mix(in srgb, var(--pink) 15%, transparent); }
+    nav.scrolled { border-bottom-color: color-mix(in srgb, var(--pink) 45%, transparent); }
     nav.scrolled::before { opacity: 1; }
     .logo { display: inline-block; flex-shrink: 0; line-height: 0; }
     .logo img { height: 52px; width: auto; display: block; }
@@ -104,11 +109,11 @@
       width: 0; height: 1px; background: var(--coral);
       transition: width 0.3s;
     }
-    .nav-links a:hover { opacity: 1; color: var(--pink); }
+    .nav-links a:hover { opacity: 1; color: var(--pink-ink); }
     .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-    .nav-links a.active { opacity: 1; color: var(--coral); }
+    .nav-links a.active { opacity: 1; color: var(--coral-ink); }
     .nav-cta {
-      background: var(--coral); color: var(--bg) !important;
+      background: var(--coral); color: var(--ink) !important;
       padding: 0.5rem 1.2rem; border-radius: 4px;
       opacity: 1 !important; font-weight: 600 !important;
       transition: background 0.2s !important;
@@ -172,7 +177,7 @@
     }
     .hero-eyebrow {
       font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase;
-      color: var(--pink); margin-bottom: 1.5rem;
+      color: var(--pink-ink); margin-bottom: 1.5rem;
       display: flex; align-items: center; gap: 1rem;
       opacity: 0; animation: fade-up 0.8s 0.3s forwards;
     }
@@ -189,7 +194,7 @@
       opacity: 0; transform: translateY(100%);
       animation: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .hero-title .accent { color: var(--coral); }
+    .hero-title .accent { color: var(--coral-ink); }
     .hero-desc {
       font-size: 1.05rem; color: var(--muted); line-height: 1.8;
       max-width: 500px; margin-bottom: 2.5rem;
@@ -200,7 +205,7 @@
       opacity: 0; animation: fade-up 0.8s 1.2s forwards;
     }
     .btn-primary {
-      background: var(--coral); color: var(--bg);
+      background: var(--coral); color: var(--ink);
       padding: 0.9rem 2rem; border-radius: 4px;
       text-decoration: none; font-weight: 700; font-size: 0.9rem;
       letter-spacing: 0.05em; transition: background 0.2s, transform 0.2s;
@@ -208,13 +213,13 @@
     }
     .btn-primary:hover { background: var(--pink); transform: translateY(-2px); }
     .btn-outline {
-      border: 1px solid color-mix(in srgb, var(--pink) 50%, transparent); color: var(--coral);
+      border: 1px solid color-mix(in srgb, var(--pink) 80%, transparent); color: var(--coral-ink);
       padding: 0.9rem 2rem; border-radius: 4px;
       text-decoration: none; font-weight: 500; font-size: 0.9rem;
       letter-spacing: 0.05em; transition: border-color 0.2s, background 0.2s, transform 0.2s;
       display: inline-flex; align-items: center; gap: 0.5rem;
     }
-    .btn-outline:hover { border-color: var(--pink); color: var(--pink); background: color-mix(in srgb, var(--pink) 8%, transparent); transform: translateY(-2px); }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink-ink); background: color-mix(in srgb, var(--pink) 8%, transparent); transform: translateY(-2px); }
     .hero-scroll {
       position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -229,9 +234,9 @@
 
     /* ─── Stats Bar ─── */
     #stats {
-      background: var(--dark3);
-      border-top: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
+      background: var(--card);
+      border-top: 1px solid color-mix(in srgb, var(--pink) 30%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--pink) 30%, transparent);
       padding: 3rem 5%;
     }
     .stats-grid {
@@ -243,7 +248,7 @@
     .stat-num {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 900;
-      color: var(--yellow); line-height: 1;
+      color: var(--yellow-ink); line-height: 1;
       display: flex; align-items: baseline; justify-content: center; gap: 0.2rem;
     }
     .stat-num .plus { font-size: 0.6em; }
@@ -254,7 +259,7 @@
     .section-inner { max-width: 1100px; margin: 0 auto; }
     .section-tag {
       font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
-      color: var(--pink); margin-bottom: 1rem;
+      color: var(--pink-ink); margin-bottom: 1rem;
       display: flex; align-items: center; gap: 0.8rem;
     }
     .section-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--pink); }
@@ -263,7 +268,7 @@
       font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
       line-height: 1.15; margin-bottom: 1rem;
     }
-    .section-title .accent { color: var(--coral); }
+    .section-title .accent { color: var(--coral-ink); }
     .section-sub { color: var(--muted); line-height: 1.8; max-width: 560px; font-size: 0.95rem; }
 
     /* ─── Reveal animation ─── */
@@ -277,7 +282,7 @@
     .reveal-delay-6 { transition-delay: 0.6s; }
 
     /* ─── About ─── */
-    #about { background: var(--dark2); }
+    #about { background: var(--alt); }
     .about-grid {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 5rem; align-items: center; margin-top: 3rem;
@@ -301,21 +306,21 @@
       display: flex; align-items: center; justify-content: center;
       flex-direction: column; text-align: center;
     }
-    .aperture-inner .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--pink); }
+    .aperture-inner .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--pink-ink); }
     .aperture-inner .small { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
     .about-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
     .feature-row {
       display: flex; gap: 1rem; align-items: flex-start;
       padding: 1.2rem; border-radius: var(--radius);
-      border: 1px solid color-mix(in srgb, var(--green) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--green) 45%, transparent);
       background: color-mix(in srgb, var(--green) 3%, transparent);
       transition: border-color 0.3s, background 0.3s;
     }
-    .feature-row:hover { border-color: color-mix(in srgb, var(--pink) 30%, transparent); background: color-mix(in srgb, var(--pink) 5%, transparent); }
+    .feature-row:hover { border-color: color-mix(in srgb, var(--pink) 80%, transparent); background: color-mix(in srgb, var(--pink) 5%, transparent); }
     .feature-icon {
       width: 40px; height: 40px; border-radius: 8px;
       background: color-mix(in srgb, var(--green) 14%, transparent); display: grid; place-items: center;
-      flex-shrink: 0; color: var(--green); font-size: 1.1rem;
+      flex-shrink: 0; color: var(--green-ink); font-size: 1.1rem;
     }
     .feature-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
     .feature-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
@@ -327,15 +332,15 @@
       gap: 1.5rem; margin-top: 3rem;
     }
     .service-card {
-      background: var(--dark3); border-radius: var(--radius);
-      border: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--pink) 30%, transparent);
       padding: 2rem; position: relative; overflow: hidden;
       transition: transform 0.3s, border-color 0.3s;
     }
-    .service-card:nth-child(4n+1) { --accent: var(--coral); }
-    .service-card:nth-child(4n+2) { --accent: var(--yellow); }
-    .service-card:nth-child(4n+3) { --accent: var(--green); }
-    .service-card:nth-child(4n+4) { --accent: var(--pink); }
+    .service-card:nth-child(4n+1) { --accent: var(--coral-ink); }
+    .service-card:nth-child(4n+2) { --accent: var(--yellow-ink); }
+    .service-card:nth-child(4n+3) { --accent: var(--green-ink); }
+    .service-card:nth-child(4n+4) { --accent: var(--pink-ink); }
     .service-card::before {
       content: ''; position: absolute; inset: 0;
       background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 60%);
@@ -359,12 +364,12 @@
     .service-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag {
       font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 20px;
-      border: 1px solid color-mix(in srgb, var(--accent, var(--pink)) 30%, transparent); color: var(--accent, var(--pink));
+      border: 1px solid color-mix(in srgb, var(--accent, var(--pink)) 30%, transparent); color: var(--accent, var(--pink-ink));
       letter-spacing: 0.05em;
     }
 
     /* ─── Equipment ─── */
-    #equipment { background: var(--dark2); }
+    #equipment { background: var(--alt); }
     .equip-header {
       display: flex; align-items: flex-end; justify-content: space-between;
       margin-bottom: 3rem; gap: 2rem;
@@ -373,15 +378,15 @@
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
     }
     .equip-card {
-      background: var(--dark3); border-radius: var(--radius);
-      border: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--pink) 30%, transparent);
       padding: 1.5rem; text-align: center;
       transition: transform 0.3s, border-color 0.3s, background 0.3s;
       cursor: default;
     }
-    .equip-card:hover { transform: translateY(-4px) scale(1.02); border-color: color-mix(in srgb, var(--pink) 35%, transparent); background: color-mix(in srgb, var(--pink) 4%, transparent); }
+    .equip-card:hover { transform: translateY(-4px) scale(1.02); border-color: color-mix(in srgb, var(--pink) 80%, transparent); background: color-mix(in srgb, var(--pink) 4%, transparent); }
     .equip-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
-    .equip-brand { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink); margin-bottom: 0.3rem; }
+    .equip-brand { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: 0.3rem; }
     .equip-name { font-weight: 600; font-size: 0.88rem; line-height: 1.4; }
     .equip-type { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
 
@@ -392,19 +397,19 @@
       gap: 1.5rem; margin-top: 3rem;
     }
     .pkg-card {
-      background: var(--dark3); border-radius: var(--radius);
-      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--pink) 36%, transparent);
       padding: 2.5rem 2rem; position: relative; overflow: hidden;
       transition: transform 0.3s, border-color 0.3s;
     }
     .pkg-card.featured {
       border-color: var(--coral);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 7%, transparent) 0%, var(--dark3) 60%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 7%, transparent) 0%, var(--card) 60%);
     }
     .pkg-card:hover { transform: translateY(-5px); }
     .pkg-badge {
       position: absolute; top: 1rem; right: 1rem;
-      background: var(--yellow); color: var(--bg);
+      background: var(--yellow); color: var(--ink);
       font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 20px;
     }
@@ -412,24 +417,24 @@
     .pkg-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 1.5rem; }
     .pkg-price { margin-bottom: 2rem; }
     .pkg-price .from { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
-    .pkg-price .amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--yellow); }
+    .pkg-price .amount { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--yellow-ink); }
     .pkg-price .period { font-size: 0.8rem; color: var(--muted); }
     .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
     .pkg-features li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
-    .pkg-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .pkg-features li::before { content: '✓'; color: var(--green-ink); font-weight: 700; flex-shrink: 0; }
     .pkg-cta {
       display: block; text-align: center;
       padding: 0.85rem; border-radius: 6px; text-decoration: none;
       font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em;
       transition: 0.2s;
     }
-    .pkg-card.featured .pkg-cta { background: var(--coral); color: var(--bg); }
+    .pkg-card.featured .pkg-cta { background: var(--coral); color: var(--ink); }
     .pkg-card.featured .pkg-cta:hover { background: var(--pink); }
-    .pkg-card:not(.featured) .pkg-cta { border: 1px solid color-mix(in srgb, var(--pink) 35%, transparent); color: var(--coral); }
-    .pkg-card:not(.featured) .pkg-cta:hover { background: color-mix(in srgb, var(--pink) 8%, transparent); border-color: var(--pink); color: var(--pink); }
+    .pkg-card:not(.featured) .pkg-cta { border: 1px solid color-mix(in srgb, var(--pink) 80%, transparent); color: var(--coral-ink); }
+    .pkg-card:not(.featured) .pkg-cta:hover { background: color-mix(in srgb, var(--pink) 8%, transparent); border-color: var(--pink); color: var(--pink-ink); }
 
     /* ─── Why Us ─── */
-    #why { background: var(--dark2); }
+    #why { background: var(--alt); }
     .why-grid {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 5rem; align-items: center; margin-top: 3rem;
@@ -438,14 +443,14 @@
     .why-item { display: flex; gap: 1.5rem; }
     .why-num {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 900; color: var(--green);
+      font-size: 2rem; font-weight: 900; color: var(--green-ink);
       line-height: 1; min-width: 40px;
     }
     .why-text h3 { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
     .why-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
     .why-visual {
-      background: var(--dark3); border-radius: 16px;
-      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
+      background: var(--card); border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--pink) 36%, transparent);
       padding: 3rem; display: flex; flex-direction: column; gap: 1.5rem;
     }
     .lens-graphic {
@@ -454,7 +459,7 @@
     }
     .lens-ring {
       position: absolute; border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--pink) 22%, transparent);
+      border: 1px solid color-mix(in srgb, var(--pink) 66%, transparent);
       animation: pulse-ring 3s ease-in-out infinite;
     }
     .lens-ring:nth-child(1) { inset: 0; animation-delay: 0s; }
@@ -462,15 +467,15 @@
     .lens-ring:nth-child(3) { inset: 24%; animation-delay: 0.8s; }
     .lens-ring:nth-child(4) { inset: 36%; animation-delay: 1.2s; background: color-mix(in srgb, var(--pink) 5%, transparent); }
     .lens-ring:nth-child(5) { inset: 48%; animation-delay: 1.6s; background: color-mix(in srgb, var(--pink) 10%, transparent); }
-    .lens-center { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--pink); text-align: center; }
+    .lens-center { position: relative; z-index: 2; font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--pink-ink); text-align: center; }
     @keyframes pulse-ring { 0%,100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
     .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .why-stat {
       background: color-mix(in srgb, var(--pink) 4%, transparent); border-radius: 10px;
-      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--pink) 36%, transparent);
       padding: 1rem; text-align: center;
     }
-    .why-stat .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--yellow); }
+    .why-stat .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--yellow-ink); }
     .why-stat .lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.2rem; }
 
     /* ─── Brands ─── */
@@ -487,7 +492,7 @@
       letter-spacing: 0.1em; text-transform: uppercase;
       transition: color 0.3s; cursor: default;
     }
-    .brand-name:hover { color: var(--pink); }
+    .brand-name:hover { color: var(--pink-ink); }
 
     /* ─── Store Gallery ─── */
     #store { background: var(--bg); }
@@ -497,7 +502,7 @@
     }
     .store-photo {
       display: block; position: relative; overflow: hidden; aspect-ratio: 3/2;
-      border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--pink) 18%, transparent);
+      border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--pink) 54%, transparent);
     }
     .store-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
     .store-photo:hover img { transform: scale(1.05); }
@@ -505,11 +510,11 @@
     .reel { max-width: 340px; margin: 4rem auto 0; text-align: center; }
     .reel h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; }
     .reel video {
-      display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: var(--dark3);
-      border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--pink) 18%, transparent);
+      display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: var(--card);
+      border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--pink) 54%, transparent);
     }
-    .reel video:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-    .reel a { display: inline-block; margin-top: 1rem; color: var(--pink); font-size: 0.85rem; }
+    .reel video:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .reel a { display: inline-block; margin-top: 1rem; color: var(--pink-ink); font-size: 0.85rem; }
     .lightbox {
       margin: auto; padding: 0; border: none; background: transparent;
       max-width: 94vw; max-height: 94vh; overflow: visible; cursor: zoom-out;
@@ -519,14 +524,14 @@
     .lightbox button {
       position: fixed; top: 50%; transform: translateY(-50%);
       width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-      background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--pink); color: var(--pink); font-size: 1.4rem;
+      background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--pink); color: var(--pink-ink); font-size: 1.4rem;
     }
     .lightbox .prev { left: 1rem; }
     .lightbox .next { right: 1rem; }
     .lightbox .close { top: 1rem; right: 1rem; transform: none; }
 
     /* ─── Contact ─── */
-    #contact { background: var(--dark2); }
+    #contact { background: var(--alt); }
     .contact-grid {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 4rem; margin-top: 3rem; align-items: start;
@@ -535,22 +540,22 @@
     .contact-card {
       display: flex; gap: 1.2rem; align-items: flex-start;
       padding: 1.5rem; border-radius: var(--radius);
-      background: var(--dark3); border: 1px solid color-mix(in srgb, var(--pink) 10%, transparent);
+      background: var(--card); border: 1px solid color-mix(in srgb, var(--pink) 30%, transparent);
       transition: border-color 0.3s; text-decoration: none; color: var(--text);
     }
-    .contact-card:hover { border-color: color-mix(in srgb, var(--pink) 40%, transparent); }
+    .contact-card:hover { border-color: color-mix(in srgb, var(--pink) 80%, transparent); }
     .contact-card-icon {
       width: 44px; height: 44px; border-radius: 10px;
       background: color-mix(in srgb, var(--pink) 12%, transparent); display: grid; place-items: center;
-      flex-shrink: 0; color: var(--pink); font-size: 1.2rem;
+      flex-shrink: 0; color: var(--pink-ink); font-size: 1.2rem;
     }
     .contact-card-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
     .contact-card-value { font-weight: 600; font-size: 0.95rem; }
     .contact-card-value small { display: block; font-weight: 400; color: var(--muted); font-size: 0.78rem; margin-top: 0.1rem; }
 
     .contact-form-wrap {
-      background: var(--dark3); border-radius: 16px;
-      border: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
+      background: var(--card); border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--pink) 36%, transparent);
       padding: 2.5rem;
     }
     .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
@@ -558,7 +563,7 @@
     .form-group label { display: block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%; background: color-mix(in srgb, var(--text) 3%, transparent);
-      border: 1px solid color-mix(in srgb, var(--pink) 18%, transparent); border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--pink) 54%, transparent); border-radius: 8px;
       padding: 0.8rem 1rem; color: var(--text);
       font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem;
       transition: border-color 0.2s, background 0.2s; outline: none;
@@ -568,10 +573,10 @@
     }
     .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
     .form-group textarea { resize: vertical; min-height: 100px; }
-    .form-group select option { background: var(--dark2); }
+    .form-group select option { background: var(--alt); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-submit {
-      width: 100%; background: var(--coral); color: var(--bg);
+      width: 100%; background: var(--coral); color: var(--ink);
       border: none; padding: 0.95rem; border-radius: 8px;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em;
@@ -585,7 +590,7 @@
 
     /* ─── Footer ─── */
     footer {
-      background: var(--bg); border-top: 1px solid color-mix(in srgb, var(--pink) 12%, transparent);
+      background: var(--bg); border-top: 1px solid color-mix(in srgb, var(--pink) 36%, transparent);
       padding: 4rem 5% 2rem;
     }
     .footer-inner { max-width: 1100px; margin: 0 auto; }
@@ -597,15 +602,15 @@
     .footer-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
     .social-link {
       width: 36px; height: 36px; border-radius: 8px;
-      border: 1px solid color-mix(in srgb, var(--pink) 22%, transparent); display: grid; place-items: center;
+      border: 1px solid color-mix(in srgb, var(--pink) 66%, transparent); display: grid; place-items: center;
       color: var(--muted); text-decoration: none; font-size: 0.9rem;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
-    .social-link:hover { border-color: var(--pink); color: var(--pink); background: color-mix(in srgb, var(--pink) 8%, transparent); }
-    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 1.2rem; }
+    .social-link:hover { border-color: var(--pink); color: var(--pink-ink); background: color-mix(in srgb, var(--pink) 8%, transparent); }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: 1.2rem; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
     .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
-    .footer-col ul li a:hover { color: var(--pink); }
+    .footer-col ul li a:hover { color: var(--pink-ink); }
     .footer-bottom {
       border-top: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
       padding-top: 1.5rem;
@@ -613,7 +618,7 @@
       flex-wrap: wrap; gap: 1rem;
     }
     .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
-    .footer-bottom a { color: var(--pink); text-decoration: none; }
+    .footer-bottom a { color: var(--pink-ink); text-decoration: none; }
 
     /* ─── Marquee strip ─── */
     .marquee-wrap {
@@ -626,7 +631,7 @@
     }
     .marquee-track span {
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--bg);
+      text-transform: uppercase; color: var(--ink);
       display: flex; align-items: center; gap: 1rem;
     }
     .marquee-track span::after { content: '✦'; opacity: 0.4; }
@@ -638,7 +643,7 @@
       display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
     }
     .wa-bubble {
-      background: var(--text); color: var(--bg); font-size: 0.8rem;
+      background: var(--bg); color: var(--ink); border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); font-size: 0.8rem;
       padding: 0.6rem 1rem; border-radius: 20px 20px 4px 20px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.3);
       white-space: nowrap; font-weight: 500;
@@ -662,7 +667,7 @@
     @keyframes slide-up { from { opacity:0; transform:translateY(100%); } to { opacity:1; transform:translateY(0); } }
 
     /* ─── Keyboard focus ─── */
-    :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
     /* ─── Responsive ─── */
     @media (max-width: 1024px) {
@@ -671,7 +676,7 @@
       .nav-links.open {
         display: flex; flex-direction: column; position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
-        background: var(--dark2); align-items: center; justify-content: center;
+        background: var(--alt); align-items: center; justify-content: center;
         gap: 2rem; z-index: 999;
       }
       .nav-links.open a { font-size: 1.2rem; }
@@ -711,7 +716,7 @@
 
 <!-- ─── Navigation ─── -->
 <nav id="nav">
-  <a href="#hero" class="logo"><img src="logo-light-text.svg" width="384" height="212" alt="Niram Camera Rentals" /></a>
+  <a href="#hero" class="logo"><img src="logo-dark-text.svg" width="384" height="212" alt="Niram Camera Rentals" /></a>
   <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
@@ -754,7 +759,7 @@
       <span class="line"><span class="word" style="animation-delay:0.6s">Moment</span>&nbsp;<span class="word" style="animation-delay:0.7s">with</span></span>
       <span class="line"><span class="word accent" style="animation-delay:0.8s">Premium</span>&nbsp;<span class="word" style="animation-delay:0.9s">Gear</span></span>
     </h1>
-    <p class="hero-desc">Affordable camera &amp; lens rentals in <strong style="color:var(--coral);font-weight:600">Thrissur, Chalakudy &amp; Koratty</strong>. DSLR, mirrorless, lenses, lighting &amp; accessories — meticulously maintained, delivered to your door across Kerala.</p>
+    <p class="hero-desc">Affordable camera &amp; lens rentals in <strong style="color:var(--coral-ink);font-weight:600">Thrissur, Chalakudy &amp; Koratty</strong>. DSLR, mirrorless, lenses, lighting &amp; accessories — meticulously maintained, delivered to your door across Kerala.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1167,7 +1172,7 @@
           <div class="lens-ring"></div>
           <div class="lens-ring"></div>
           <div class="lens-center">
-            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--pink)">f/1.4</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--pink-ink)">f/1.4</div>
             <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)">Precision Glass</div>
           </div>
         </div>
@@ -1347,7 +1352,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#hero" class="logo"><img src="logo-light-text.svg" width="384" height="212" alt="Niram Camera Rentals" /></a>
+        <a href="#hero" class="logo"><img src="logo-dark-text.svg" width="384" height="212" alt="Niram Camera Rentals" /></a>
         <p>Affordable camera &amp; lens rentals in Thrissur, Chalakudy, Koratty and across Kerala. Trusted by 500+ photographers &amp; filmmakers for DSLR, mirrorless, lenses, lighting &amp; accessories.</p>
         <div class="footer-socials">
           <a href="https://www.instagram.com/niram_camrentals/" target="_blank" rel="noopener" class="social-link" title="Instagram">
@@ -1388,7 +1393,7 @@
 
     <!-- SEO locations -->
     <div style="border-top:1px solid color-mix(in srgb, var(--text) 6%, transparent);padding-top:2rem;margin-bottom:1.5rem;">
-      <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;">Areas We Serve</p>
+      <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:1rem;">Areas We Serve</p>
       <p style="font-size:0.78rem;color:var(--muted);line-height:1.9;max-width:900px;">
         Camera rental in <a href="#contact" style="color:var(--muted)">Thrissur</a> ·
         Camera rental in <a href="#contact" style="color:var(--muted)">Chalakudy</a> ·
